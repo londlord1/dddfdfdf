@@ -1,0 +1,764 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Теоретические вопросы ПМ04 — ответы</title>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#eef2f8;color:#16202e;font:16px/1.62 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+a{color:#1f4fbf}
+code{font:14px/1.5 ui-monospace,Consolas,monospace;background:#eef2f8;border:1px solid #dbe3ef;border-radius:6px;padding:1px 5px}
+.hero{background:linear-gradient(130deg,#0e2a5c,#1f4fbf 55%,#3b82f6);color:#fff;padding:40px 24px 32px}
+.hero .wrap{max-width:1320px;margin:0 auto}
+.hero h1{margin:0 0 8px;font-size:clamp(24px,3.4vw,38px);line-height:1.15}
+.hero p{margin:0;max-width:940px;color:#dbe6ff}
+.layout{max-width:1320px;margin:0 auto;padding:24px;display:grid;grid-template-columns:320px minmax(0,1fr);gap:28px;align-items:start}
+.toc{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto;background:#fff;border:1px solid #d9e1ee;border-radius:14px;padding:16px 14px;font-size:14px}
+.toc h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:#64748b;margin:0 0 8px}
+.toc ol{margin:0;padding-left:26px}
+.toc li{margin:2px 0}
+.toc a{text-decoration:none;color:#24344d}
+.toc a:hover{text-decoration:underline}
+main{min-width:0}
+.q{background:#fff;border:1px solid #d9e1ee;border-radius:16px;padding:22px 26px;margin:0 0 18px;scroll-margin-top:16px}
+.q h2{margin:0 0 10px;font-size:clamp(18px,2vw,21px);line-height:1.3;display:flex;gap:12px;align-items:flex-start}
+.num{flex:0 0 auto;min-width:34px;height:34px;border-radius:10px;background:#1f4fbf;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:15px;font-weight:700}
+.q p{margin:0 0 10px}
+.q ul,.q ol{margin:0 0 10px;padding-left:22px}
+.q li{margin:3px 0}
+pre{background:#0f172a;color:#e2e8f0;padding:14px 16px;border-radius:12px;overflow:auto;margin:0 0 12px}
+pre code{background:none;border:0;padding:0;color:inherit;font-size:13.5px}
+table{border-collapse:collapse;width:100%;margin:0 0 12px;font-size:15px}
+th,td{border:1px solid #d7dfec;padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#f1f5fb}
+.note{background:#fff8e6;border:1px solid #f2d998;border-radius:10px;padding:10px 14px;margin:0 0 12px}
+.tip{background:#eaf4ff;border:1px solid #bcd8ff;border-radius:10px;padding:10px 14px;margin:0 0 12px}
+.dup{background:#eef6ee;border:1px solid #bfe0bf;border-radius:10px;padding:10px 14px}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.foot{max-width:1320px;margin:0 auto;padding:0 24px 40px;color:#64748b;font-size:14px}
+@media (max-width:980px){.layout{grid-template-columns:1fr;padding:16px}.toc{position:static;max-height:none}.twocol{grid-template-columns:1fr}.q{padding:18px 16px}}
+@media print{.toc{display:none}.layout{display:block;padding:0}body{background:#fff}.q{border:0;padding:0;margin:0 0 18px;break-inside:avoid}.hero{background:none;color:#000;padding:0 0 12px}.hero p{color:#333}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <h1>Теоретические вопросы ПМ04 — ответы</h1>
+    <p>По документу «Предварительные вопросы на экзамен ПМ04». В списке 57 вопросов; вопросы 21, 40 и 49 повторяют уже разобранные темы — для них даны перекрёстные ссылки (54 уникальных ответа с примерами кода).</p>
+  </div>
+</header>
+<div class="layout">
+<nav class="toc" aria-label="Оглавление">
+  <h2>Оглавление</h2>
+  <ol>
+    <li><a href="#q1">Аудит юзабилити, тестирование, документирование</a></li>
+    <li><a href="#q2">Визуализация элементов интерфейса: Header, Footer, слайдер</a></li>
+    <li><a href="#q3">Векторная и растровая графика</a></li>
+    <li><a href="#q4">Адаптивная блочная вёрстка</a></li>
+    <li><a href="#q5">Управление событиями</a></li>
+    <li><a href="#q6">Инструменты веб-дизайна</a></li>
+    <li><a href="#q7">Принципы эффективного веб-дизайна</a></li>
+    <li><a href="#q8">Шаги разработки веб-дизайна</a></li>
+    <li><a href="#q9">Модели цвета: RGB, CMYK, Pantone</a></li>
+    <li><a href="#q10">Нормальный поток и margin collapsing</a></li>
+    <li><a href="#q11">Прототипное наследование</a></li>
+    <li><a href="#q12">Объекты: this, деструктуризация, freeze/seal</a></li>
+    <li><a href="#q13">addEventListener на примере</a></li>
+    <li><a href="#q14">Блочные, строчные и строчно-блочные элементы</a></li>
+    <li><a href="#q15">Техническое задание на сайт</a></li>
+    <li><a href="#q16">Этапы разработки сайта</a></li>
+    <li><a href="#q17">Условные конструкции JS</a></li>
+    <li><a href="#q18">Файловая структура сайта</a></li>
+    <li><a href="#q19">Виды циклов JS</a></li>
+    <li><a href="#q20">Методы массивов: map, filter, reduce, sort, splice, slice</a></li>
+    <li><a href="#q21">Методы массивов (повтор вопроса 20)</a></li>
+    <li><a href="#q22">Bootstrap</a></li>
+    <li><a href="#q23">Flexbox и Grid</a></li>
+    <li><a href="#q24">var, let, const</a></li>
+    <li><a href="#q25">Обычные и стрелочные функции</a></li>
+    <li><a href="#q26">Способы итерации: for, for...in, for...of, forEach</a></li>
+    <li><a href="#q27">Функциональные и классовые компоненты</a></li>
+    <li><a href="#q28">Типы данных JavaScript</a></li>
+    <li><a href="#q29">Цветовой круг Иттона</a></li>
+    <li><a href="#q30">CSS-анимации и переходы</a></li>
+    <li><a href="#q31">dataset и безопасность вставки HTML</a></li>
+    <li><a href="#q32">DOM</a></li>
+    <li><a href="#q33">UI (User Interface)</a></li>
+    <li><a href="#q34">Адаптивная вёрстка</a></li>
+    <li><a href="#q35">Анимация в веб-дизайне</a></li>
+    <li><a href="#q36">Брендинг</a></li>
+    <li><a href="#q37">Веб-хостинг</a></li>
+    <li><a href="#q38">Визуальная иерархия</a></li>
+    <li><a href="#q39">Делегирование событий</a></li>
+    <li><a href="#q40">Дизайн интерфейса (UI) — повтор вопроса 33</a></li>
+    <li><a href="#q41">UX — дизайн пользовательского опыта</a></li>
+    <li><a href="#q42">Дизайн-система и CSS-фреймворк</a></li>
+    <li><a href="#q43">Динамический CSS</a></li>
+    <li><a href="#q44">Компонентный подход к разметке</a></li>
+    <li><a href="#q45">Контент-менеджмент</a></li>
+    <li><a href="#q46">Концепция дизайна сайта</a></li>
+    <li><a href="#q47">Мобильный дизайн</a></li>
+    <li><a href="#q48">Позиционирование и stacking context</a></li>
+    <li><a href="#q49">Пользовательский интерфейс — повтор вопроса 33</a></li>
+    <li><a href="#q50">«Меньше — значит больше»</a></li>
+    <li><a href="#q51">«Типографика первым»</a></li>
+    <li><a href="#q52">Прототипирование</a></li>
+    <li><a href="#q53">Типографика</a></li>
+    <li><a href="#q54">Функции, &amp;&amp;/||/??, тернарный оператор</a></li>
+    <li><a href="#q55">Цветовая гамма</a></li>
+    <li><a href="#q56">float</a></li>
+    <li><a href="#q57">Юзабилити мобильных сайтов и приложений</a></li>
+  </ol>
+</nav>
+<main>
+<article class="q" id="q1">
+  <h2><span class="num">1</span><span>Аудит юзабилити web-сайта, тестирование и документирование</span></h2>
+  <p><b>Юзабилити-аудит</b> — экспертная оценка интерфейса на соответствие принципам удобства пользования. Классические критерии: <b>результативность</b> (человек справляется с задачей), <b>эффективность</b> (с минимальными затратами времени и усилий) и <b>удовлетворённость</b> (приятно ли это делать) — ISO 9241-11. По эвристикам Нильсена — узнавание, обучаемость, предсказуемость, отсутствие ошибок, запоминаемость, навигация и обратная связь.</p>
+  <p><b>Как проводится:</b> подготовка (цели, гипотезы, портреты пользователей, сценарии, набор 5–8 человек для качественного теста) → проведение (задачи, наблюдение, «говори вслух») → анализ (частота ошибок, время, цитаты, метрики) → приоритизация проблем → отчёт → исправления → повторный замер.</p>
+  <p><b>Методы:</b> эвристическая оценка по 10 эвристикам Нильсена; юзабилити-тестирование с реальными пользователями; количественные метрики (доля успешных задач, время выполнения, количество ошибок, SUS-опросник); веб-аналитика (воронки, тепловые карты, записи сессий); A/B-тесты; проверка доступности по WCAG.</p>
+  <p><b>Документирование:</b> протокол теста (сценарии, задачи, время, ошибки, цитаты); отчёт аудита: описание проблемы, её серьёзность (critical/major/minor/cosmetic), рекомендации, приоритеты, скриншоты/видео; метрики «до/после»; всё фиксируется в трекере задач, чтобы правки не потерялись.</p>
+</article>
+
+<article class="q" id="q2">
+  <h2><span class="num">2</span><span>Визуализация элементов интерфейса (Header, Footer, слайдер)</span></h2>
+  <p><b>Header (шапка)</b> — верхняя часть страницы: логотип, основная навигация, поиск, контакты или кнопка целевого действия. Семантика — <code>&lt;header&gt;</code>; часто <code>position: sticky</code>. Задача: быстро сориентировать и дать доступ ко всем разделам сайта.</p>
+  <p><b>Footer (подвал)</b> — нижний блок: контакты, карта сайта, юридические и правовые ссылки, соцсети, подписка, копирайт. Семантика — <code>&lt;footer&gt;</code>.</p>
+  <p><b>Слайдер (карусель)</b> — блок с несколькими сменяющими друг друга слайдами: стрелки, точки пагинации, автопрокрутка с паузой, свайп. Требования: доступность (управление с клавиатуры, <code>aria-label</code>, кнопка паузы — WCAG 2.2.2), производительность (ленивая загрузка, оптимизированные изображения), не больше 3–5 слайдов, важную информацию не прятать в слайдерах. Часто дешевле и лучше один статичный <code>hero</code>-блок.</p>
+  <p><b>Визуально</b>: выравнивание по общей сетке, единые отступы и радиусы, контраст фона и текста, чёткая иерархия.</p>
+</article>
+
+<article class="q" id="q3">
+  <h2><span class="num">3</span><span>Два типа графики на web-сайтах</span></h2>
+  <table>
+    <thead><tr><th></th><th>Векторная</th><th>Растровая</th></tr></thead>
+    <tbody>
+      <tr><td><b>Как хранится</b></td><td>Математические кривые (path, узлы) — SVG</td><td>Сетка пикселей — PNG/JPEG/WebP/AVIF/GIF</td></tr>
+      <tr><td><b>Масштабирование</b></td><td>Без потери качества</td><td>Потеря резкости при увеличении (пикселизация)</td></tr>
+      <tr><td><b>Вес</b></td><td>Малый, не зависит от размера экрана</td><td>Зависит от разрешения и количества цветов</td></tr>
+      <tr><td><b>Стили/анимация</b></td><td>CSS, SVG-анимация, состояния</td><td>Не стилизуется, анимация только через видео/кадры</td></tr>
+      <tr><td><b>Где применяется</b></td><td>Логотипы, иконки, иллюстрации, инфографика</td><td>Фото, сложные изображения, скрины, сканы</td></tr>
+    </tbody>
+  </table>
+  <p><b>На сайте:</b> растр для фото и сложных картинок (оптимизация: WebP/AVIF, <code>srcset</code>, <code>loading="lazy"</code>, <code>width</code>/<code>height</code>), вектор — для логотипов, иконок, стрелок и инфографики. Для Retina-экранов задают двойное разрешение изображения или vector.</p>
+</article>
+
+<article class="q" id="q4">
+  <h2><span class="num">4</span><span>Как строится адаптивная блочная вёрстка?</span></h2>
+  <p><b>Mobile-first</b> — сначала пишутся стили для узкого экрана (базовые), затем через <code>@media (min-width: …)</code> усложняют. Плюсы: приоритет контента, меньше дублирования, быстрее рендер на мобильных.</p>
+  <p><b>Desktop-first</b> — базовые стили под десктоп, затем <code>@media (max-width: …)</code>. Смысл — при преобладании десктопа или при существующем базовом макете.</p>
+  <p><b>Медиазапросы</b> — <code>@media (min-width: 768px) { … }</code>, а также <code>@media (prefers-color-scheme: dark)</code>, <code>@media (orientation: landscape)</code>, <code>@container</code> для контейнерных запросов. Точки останова (breakpoints) выбирают по содержимому, а не по конкретным гаджетам.</p>
+  <p><b>Единицы:</b> <code>%</code> — доля от родителя; <code>rem</code> — от корневого <code>html</code> (задаём <code>font-size: 16px</code> базово), масштабируется; <code>em</code> — от шрифта родителя (осторожно с вложенностью); <code>vw</code>/<code>vh</code> — от вьюпорта (<code>svh/lvh/dvh</code> — под мобильные панели); <code>fr</code> — доля свободного места в Grid; <code>clamp(min, предпочтительное, max)</code> — «резиновый» размер с границами; <code>minmax(мин, макс)</code> — диапазон в <code>grid-template-columns</code>.</p>
+  <p><b>Приёмы:</b> <code>&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;</code>, <code>box-sizing: border-box</code>, гибкие изображения (<code>max-width: 100%; height: auto</code>), <code>srcset</code>, <code>repeat(auto-fit, minmax(220px, 1fr))</code>, Flex c <code>flex-wrap: wrap</code>, <code>clamp()</code> для типографики.</p>
+  <pre><code>/* mobile-first */
+.cards { display: grid; gap: 16px; grid-template-columns: 1fr; }
+@media (min-width: 768px) {
+  .cards { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+}
+.title { font-size: clamp(1.5rem, 1rem + 3vw, 2.5rem); }</code></pre>
+</article>
+
+<article class="q" id="q5">
+  <h2><span class="num">5</span><span>Как управлять событиями</span></h2>
+  <p><b>preventDefault()</b> — отменяет <i>стандартное</i> поведение браузера: переход по ссылке, отправку формы, контекстное меню. На всплытие события не влияет.</p>
+  <p><b>stopPropagation()</b> — останавливает дальнейшее распространение (погружение/всплытие) события; стандартное действие не отменяет. <code>stopImmediatePropagation()</code> — ещё и другие обработчики на том же элементе.</p>
+  <p><b>Удаление обработчика:</b> <code>removeEventListener(type, handler, options)</code> — нужна ссылка на <i>ту же</i> функцию; опции (включая <code>capture</code>) должны совпадать. Анонимные обработчики удалить нельзя. Удобные альтернативные подходы: <code>{ once: true }</code> (сработает один раз) и <code>AbortController</code> (через <code>{ signal }</code> снимает все слушатели группы).</p>
+  <p><b>Пассивные обработчики:</b> <code>{ passive: true }</code> — обещание браузеру, что обработчик не вызывает <code>preventDefault()</code>; снимает блокировку прокрутки у <code>touchstart</code>/<code>touchmove</code>/<code>wheel</code> → плавный скролл. Если в пассивном обработчике вызвать <code>preventDefault()</code> — отмена не сработает.</p>
+  <p><b>CustomEvent:</b> <code>new CustomEvent('cart:add', { detail: { id: 42 }, bubbles: true, cancelable: true })</code> + <code>el.dispatchEvent(evt)</code>; чтение — <code>evt.detail</code>. Так компоненты и части страницы общаются между собой.</p>
+  <pre><code>link.addEventListener('click', (e) => {
+  e.preventDefault();       // отменяет переход по ссылке
+  // e.stopPropagation();   // остановил бы всплытие к родителям
+});
+
+const onScroll = () => console.log('scroll');
+window.addEventListener('scroll', onScroll, { passive: true });
+window.removeEventListener('scroll', onScroll, { passive: true });
+
+// своё событие
+cart.dispatchEvent(new CustomEvent('cart:add', { detail: { id: 42 }, bubbles: true }));
+cart.addEventListener('cart:add', (e) => console.log(e.detail.id));</code></pre>
+</article>
+
+<article class="q" id="q6">
+  <h2><span class="num">6</span><span>Какие инструменты используются для создания веб-дизайна?</span></h2>
+  <p><b>Дизайн и прототипирование:</b> Figma, Sketch, Adobe XD, Photoshop, Illustrator, Affinity Designer, Miro.</p>
+  <p><b>Прототипирование и тестирование:</b> Figma прототипы, Axure, InVision, Maze, Lookback.</p>
+  <p><b>Вёрстка и код:</b> VS Code, CodePen, Webflow, Tilda, Elementor (для конструкторов); вёрстка — фронт-разработчики.</p>
+  <p><b>Исследования и аналитика:</b> Google Analytics, Яндекс.Метрика, Hotjar, карты тепловых карт, Optimal Workshop.</p>
+  <p><b>Дизайн-системы и документация:</b> Storybook, Zeroheight, Figma Libraries.</p>
+  <p><b>Тестирование и аудит:</b> Lighthouse, WebPageTest, axe, WAVE, Percy (визуальные регрессии).</p>
+  <p><b>Управление:</b> Jira, Trello, Notion, Slack (коммуникация с заказчиком).</p>
+</article>
+
+<article class="q" id="q7">
+  <h2><span class="num">7</span><span>Какие основные принципы следует учитывать при разработке эффективного веб-дизайна?</span></h2>
+  <p><b>Ориентация на пользователя и задачу</b> — дизайн решает задачу конкретной аудитории, а не даёт визуальный эффект ради эффекта.</p>
+  <p><b>Простота и ясность</b> — минимум элементов на экран, один приоритетный вызов к действию; принцип «меньше — значит больше».</p>
+  <p><b>Визуальная иерархия</b> — чёткое подчинение: что первым видит взгляд, что вторым, что третим.</p>
+  <p><b>Единство и последовательность</b> — повторение элементов, ритм, единая палитра, шрифт, раскладка; предсказуемые состояния.</p>
+  <p><b>Контраст и различимость</b> — WCAG AA по контрасту (4.5:1 для текста), различимые состояния элементов.</p>
+  <p><b>C.R.A.P.</b> — Contrast, Repetition, Alignment, Proximity (контраст, повторение, выравнивание, близость).</p>
+  <p><b>Адаптивность и мобильность</b> — дизайн должен работать и на 360px, и на десктопе.</p>
+  <p><b>Доступность</b> — клавиатура, экранные дикторы, подписи к иконкам и изображениям.</p>
+  <p><b>Производительность</b> — скорость загрузки и отзывчивость, ленивая загрузка, оптимизированные изображения.</p>
+  <p><b>Тестируемость</b> — каждый экран проверяется на метриках (конверсия, время, успешность задач).</p>
+</article>
+
+<article class="q" id="q8">
+  <h2><span class="num">8</span><span>Какие основные шаги следует выполнить при разработке веб-дизайна?</span></h2>
+  <ol>
+    <li><b>Брифинг и анализ</b> — цель сайта, аудитория, конкуренты, ограничения, метрики, бюджет.</li>
+    <li><b>Структура и прототипы</b> — карта сайта, wireframe, сквозные сценарии, согласование.</li>
+    <li><b>Визуальный дизайн</b> — концепция, палитра, типографика, UI-кит, макеты (хи-фи).</li>
+    <li><b>Передача в вёрстку</b> — спека, ассеты, гайдлайны.</li>
+    <li><b>Тестирование</b> — юзабилити, адаптивность, кроссбраузерность.</li>
+    <li><b>Запуск и мониторинг</b> — релиз, аналитика, A/B-тесты, итерации.</li>
+  </ol>
+  <p><b>Итог:</b> без понятной структуры и прототипа нельзя считать дизайн готов — это самая частая причина доработок на поздних этапах.</p>
+</article>
+<article class="q" id="q9">
+  <h2><span class="num">9</span><span>Модели цвета в теории дизайна (RGB, CMYK, Pantone)</span></h2>
+  <p><b>RGB</b> — аддитивная модель (красный, зелёный, синий). Цвет — сумма световых потоков → эталонная модель для экранов, мониторов, проекторов. В CSS: <code>rgb(255, 0, 0)</code>, <code>#ff0000</code>, <code>hsl(0, 100%, 50%)</code>. Широкий охват, но sRGB — де-факто стандарт веба.</p>
+  <p><b>CMYK</b> — субтрактивная модель (cyan, magenta, yellow, key/black). Цвет — результат удаления (отражения) света из краски; применяется в печати (литография, трафаретная печать). <code>cmyk(0%, 100%, 100%, 0%)</code>. На экране не отображается напрямую.</p>
+  <p><b>Pantone</b> — стандартизированная система плашечных цветов (CMYK-независимая). Каждый цвет имеет чёткий каталожный номер → точная передача брендового цвета на разных носителях и типах печати. Цена за узор/цвет при печати; не участвует в экранном отображении.</p>
+  <p><b>Связь:</b> экран — RGB, печать — CMYK, брендбук/каталог — Pantone. Конвертация между моделями неточна (sRGB ≠ Pantone), поэтому для печати сначала выбирают Pantone, а затем согласуют CMYK-эквивалент.</p>
+</article>
+
+<article class="q" id="q10">
+  <h2><span class="num">10</span><span>Нормальный поток документа (normal flow) и margin collapsing</span></h2>
+  <p><b>Нормальный поток</b> — способ, которым элементы располагаются по умолчанию, когда не заданы <code>position</code>, <code>float</code>, <code>display: flex/grid</code>. <b>Блочные</b> элементы занимают всю доступную ширину, начинаются с новой строки, друг под другом; могут задавать <code>width/height</code>; вертикальные отступы задаются через <code>margin</code>/<code>padding</code>. <b>Строчные</b> — расположены по строке текста, ширина по содержимому, <code>width/height</code> игнорируются, вертикальные <code>margin</code>/<code>padding</code> вверх/вниз не сдвигают строки (растягивают только инлайн-ширину — осторожно с цветом фона).</p>
+  <p><b>Margin collapsing (схлопывание внешних отступов)</b> — смежные вертикальные <code>margin</code> блока и его ближайшего предка сливаются в один отступ (в большую сторону), а не складываются. Случаи: соседние блочные элементы один под другим; между родителем и первым/последним ребёнком (если нет границ/отступов/<code>padding</code> и у родителя нет <code>display: flow-root</code>/<code>overflow</code>); пустые блоки. Не схлопываются у flex/grid детей, с <code>float</code>/<code>overflow</code>/<code>display: flow-root</code> (BFC), при отрицательных <code>margin</code> (положительный + отрицательный → сумма).</p>
+  <pre><code>.a { margin-bottom: 30px; }
+.b { margin-top: 20px; }  /* между ними 30px, а не 50px */
+
+.parent { display: flow-root; } /* BFC → отключает схлопывание с детьми */
+/* экв.: overflow: hidden; (устаревший способ) */</code></pre>
+</article>
+
+<article class="q" id="q11">
+  <h2><span class="num">11</span><span>Прототипное наследование</span></h2>
+  <p>У каждого объекта есть <code>[[Prototype]]</code> — ссылка на объект-прототип, от которого он наследует свойства и методы. Цепочка: экземпляр → <code>Foo.prototype</code> → <code>Object.prototype</code> → <code>null</code> (конец).</p>
+  <ul>
+    <li><code>Foo.prototype</code> — свойство функции-конструктора: объект, который станет прототипом всех экземпляров, созданных через <code>new Foo()</code>. Именно туда кладут общие методы.</li>
+    <li><code>obj.__proto__</code> — устаревший геттер/сеттер, читает/пишет <code>[[Prototype]]</code> конкретного объекта. Современно: <code>Object.getPrototypeOf(obj)</code> / <code>Object.setPrototypeOf(obj, newProto)</code>.</li>
+    <li><code>new Foo()</code> создаёт пустой объект, устанавливает его <code>[[Prototype]]</code> = <code>Foo.prototype</code>, вызывает <code>Foo</code> с <code>this</code> = новому объекту; если функция возвращает объект — он заменяет результат <code>new</code>.</li>
+  </ul>
+  <pre><code>function Animal(name) { this.name = name; }
+Animal.prototype.speak = function () { return this.name + ' издаёт звук'; };
+
+const cat = new Animal('Кот');
+cat.speak();                            // 'Кот издаёт звук'
+Object.getPrototypeOf(cat) === Animal.prototype; // true
+
+class Dog extends Animal {}
+const dog = new Dog('Рекс');
+dog instanceof Animal; // true</code></pre>
+</article>
+
+<article class="q" id="q12">
+  <h2><span class="num">12</span><span>Работа с объектами</span></h2>
+  <p><b>this в методах</b> определяется <i>местом вызова</i> (а не местом объявления): <code>const user = { name: 'Анна', greet() { return this.name; } };</code> → <code>user.greet()</code> даёт <code>'Анна'</code>. Стрелочная функция внутри объекта <i>не</i> перепривязывает <code>this</code> — у неё лексический <code>this</code> из окружающей области.</p>
+  <p><b>Доступ к свойствам:</b> <code>obj.key</code> — для статических имен; <code>obj['key']</code> — для ключей с пробелами/спецсимволами и для динамических имён через переменную; <code>obj?.key</code> — опциональный доступ.</p>
+  <p><b>Деструктуризация:</b> <code>const { name, age: years, city = 'Москва', ...rest } = obj;</code> — получение значений с переименованием и значениями по умолчанию + остаток. Деструктуризация вложенных объектов/массивов — <code>const { a: { b } } = obj;</code>.</p>
+  <p><b>Object.keys / values / entries</b> — массивы собственных перечислимых строковых ключей/значений/пар <code>[ключ, значение]</code>. Для объекта с вложенностью считаются только <i>собственные</i> ключи — вложенные объекты не раскрываются.</p>
+  <p><b>Object.freeze / seal / preventExtensions</b> (все — <i>поверхностные</i>): freeze — нельзя добавлять, удалять и изменять свойства (в strict mode — TypeError, иначе молча); seal — нельзя добавлять/удалять, но свойства можно менять; preventExtensions — запрещены только новые свойства. <code>Object.isFrozen(obj)</code> / <code>Object.isSealed(obj)</code> — проверки. Вложенные объекты не замораживаются.</p>
+</article>
+
+<article class="q" id="q13">
+  <h2><span class="num">13</span><span>Слушатель событий addEventListener</span></h2>
+  <p><code>element.addEventListener(type, handler, options)</code> — регистрирует функцию-обработчик на событие; несколько обработчиков на одно событие разрешены; порядок вызова — порядок регистрации. <code>options</code>: <code>{ once, capture, passive, signal }</code>. После срабатывания обработчик остаётся (кроме <code>once</code>). <code>event.currentTarget</code> — тот элемент, на котором висит обработчик; <code>event.target</code> — реальная цель события (для кнопок — обычно <code>currentTarget</code>, для вложенных элементов — <code>target</code>).</p>
+  <pre><code>&lt;button id="like"&gt;Нравится&lt;/button&gt;
+&lt;p&gt;Лайков: &lt;span id="count"&gt;0&lt;/span&gt;&lt;/p&gt;
+
+const button = document.getElementById('like');
+const countEl = document.getElementById('count');
+let count = 0;
+
+function onClick(event) {
+  count++;
+  countEl.textContent = count;
+  console.log('Клик по', event.currentTarget.id);
+}
+
+button.addEventListener('click', onClick);
+// button.removeEventListener('click', onClick); — та же ссылка, иначе не снём</code></pre>
+</article>
+
+<article class="q" id="q14">
+  <h2><span class="num">14</span><span>Блочные, строчные и строчно-блочные элементы</span></h2>
+  <p>HTML-теги имеют дефолтное <code>display</code> из пользовательского стиля (UA stylesheet). Смена <code>display</code> меняет модель раскладки, но не семантику: семантичный тег можно сделать блочным/строчным, но заменять <code>&lt;a&gt;</code> на <code>&lt;div&gt;</code> — уже ошибка семантики.</p>
+  <table>
+    <thead><tr><th></th><th>Блочный (block)</th><th>Строчный (inline)</th><th>Строчно-блочный (inline-block)</th></tr></thead>
+    <tbody>
+      <tr><td><b>Группировка</b></td><td>Занимает всю ширину, с новой строки</td><td>Стоит в строке текста, по содержимому</td><td>В строке, но размеры задаются</td></tr>
+      <tr><td><b>Ширина/высота</b></td><td>Задаются</td><td>Игнорируются (только по содержимому)</td><td>Задаются</td></tr>
+      <tr><td><b>Вертикальные margin/padding</b></td><td>Работают</td><td>Не работают (растягивают только строку)</td><td>Работают</td></tr>
+      <tr><td><b>Примеры</b></td><td><code>&lt;div&gt; &lt;p&gt; &lt;h1&gt; &lt;section&gt; &lt;article&gt; &lt;ul&gt; &lt;form&gt; &lt;table&gt;</code></td><td><code>&lt;span&gt; &lt;a&gt; &lt;strong&gt; &lt;em&gt; &lt;label&gt; &lt;br&gt;</code></td><td><code>&lt;button&gt; &lt;input&gt; &lt;img&gt; &lt;select&gt; &lt;textarea&gt;</code></td></tr>
+    </tbody>
+  </table>
+  <p>Дополнительно: <code>display: flex</code>/<code>grid</code> — другие модели раскладки; <code>display: none</code> — элемент вообще не рендерится; <code>display: contents</code> — элемент остаётся в DOM, но не рендерится (его дети — в родителе).</p>
+</article>
+
+<article class="q" id="q15">
+  <h2><span class="num">15</span><span>Особенности технического задания на разработку сайта</span></h2>
+  <p><b>Что описывает ТЗ:</b> цели бизнеса (что должен делать сайт и почему — решение, воронка, продажи, заявки), целевая аудитория и сценарии использования, функциональность (карта сайта, формы, интеграции — CRM, оплата, расчёт стоимости), визуальное наполнение (стиль, брендинг, макеты-примеры, референсы), требования к контенту (кто предоставляет тексты и изображения, объём, стиль письма), технические требования (CMS, хостинг, домен, SEO-требования, браузеры, скорость, адаптивность, доступность, безопасность — 152-ФЗ, политика cookie), сроки и этапы, приёмка и критерии готовности, гарантия, права на код.</p>
+  <p><b>Правила:</b> однозначность и проверяемость (каждая строка ТЗ — измеримый результат); формализация — ТЗ приложение к договору; отсутствие недосказанностей; разделение обязательных (must-have) и необязательных (nice-to-have) требований.</p>
+</article>
+<article class="q" id="q16">
+  <h2><span class="num">16</span><span>Основные этапы разработки сайта</span></h2>
+  <ol>
+    <li><b>Исследование и анализ</b> — брифинг, цели, ЦА, конкуренты, аудит существующего сайта, метрики.</li>
+    <li><b>Планирование</b> — структура, карта сайта, прототипы, ТЗ, оценка сроков и бюджета.</li>
+    <li><b>Дизайн</b> — концепция, UI-кит, макеты страниц, адаптивные версии.</li>
+    <li><b>Вёрстка</b> — семантическая HTML-разметка, CSS (адаптив), базовые интеракции.</li>
+    <li><b>Программирование</b> — CMS/бэкенд, интеграции, формы, авторизация.</li>
+    <li><b>Наполнение</b> — контент, изображения, SEO-тексты.</li>
+    <li><b>Тестирование</b> — QA, кроссбраузерность, юзабилити, скорость, доступность.</li>
+    <li><b>Запуск</b> — перенос на хостинг, домен, SSL, аналитика, карты.</li>
+    <li><b>Поддержка и развитие</b> — мониторинг, резервные копии, обновления, A/B-тесты.</li>
+  </ol>
+</article>
+
+<article class="q" id="q17">
+  <h2><span class="num">17</span><span>Все виды условных конструкций JS с примерами</span></h2>
+  <p><b>if / else if / else</b> — основная ветвящая конструкция; <b>тернарный оператор</b> <code>? :</code> — выражение (возвращает значение); <b>switch</b> — выбор по значению (с <code>break</code>, иначе «провал» в следующие <code>case</code>); <b>логические операторы</b> как короткое замыкание (<code>&amp;&amp;</code>, <code>||</code>, <code>??</code>, <code>!</code>) — часто используются как компактные условия; <b>Boolean-контекст</b> (truthy/falsy); <b>опциональная цепочка</b> <code>?.</code>; <b>guard-выражения</b> — ранний выход из функции.</p>
+  <pre><code>// if / else if / else
+let mark = 4;
+if (mark === 5) console.log('отлично');
+else if (mark &gt;= 3) console.log('сдано');
+else console.log('не сдано');
+
+// тернарный оператор — выражение
+const status = mark &gt;= 3 ? 'сдано' : 'не сдано';
+
+// switch
+switch (day) {
+  case 'sat':
+  case 'sun': console.log('выходной'); break;
+  default: console.log('рабочий');
+}
+
+// короткое замыкание
+const name = input || 'Гость';          // пустое/undefined → 'Гость'
+if (user.isAdmin &amp;&amp; user.isActive) { /* … */ }
+const value = obj ?? 0;                 // только null/undefined → 0
+const theme = settings?.theme ?? 'light';
+
+// truthy / falsy: '', 0, -0, false, null, undefined, NaN — ложные
+if (items.length) { /* список не пуст */ }
+
+// ранний выход (guard)
+function pay(order) {
+  if (!order) return 'нет заказа';
+  if (!order.paid) return 'не оплачен';
+  return 'готов к отправке';
+}</code></pre>
+</article>
+
+<article class="q" id="q18">
+  <h2><span class="num">18</span><span>Файловая структура сайта: зачем и по каким правилам</span></h2>
+  <p><b>Зачем:</b> порядок и предсказуемость (легко найти нужный файл), масштабируемость, командная работа, разделение зон ответственности (разметка/стили/скрипты/ресурсы), упрощение кэширования и сборки, SEO (чистые пути), безопасность (исходники и бэкапы не попадают в веб-корень).</p>
+  <p><b>Правила:</b> одна папка на проект; <code>index.html</code> в корне; латиница, нижний регистр, kebab-case, без пробелов и спецсимволов; отдельные папки <code>css/</code>, <code>js/</code>, <code>img/</code>, <code>fonts/</code>, <code>icons/</code>; относительные пути; модульность (один <code>style.css</code> или по компонентам; JS-модули); в продакшен не попадают исходники, <code>node_modules</code>, <code>src</code>, <code>.map</code>; БЭМ/именованные классы.</p>
+  <pre><code>school-site/
+├── index.html
+├── css/
+│   ├── style.css
+│   └── adaptive.css
+├── js/
+│   ├── main.js
+│   └── slider.js
+├── img/
+├── icons/
+├── fonts/
+└── pages/
+    ├── about.html
+    └── contacts.html</code></pre>
+</article>
+
+<article class="q" id="q19">
+  <h2><span class="num">19</span><span>Практические примеры на все виды циклов JS</span></h2>
+  <pre><code>// for — известное число повторений
+for (let i = 1; i &lt;= 5; i++) console.log(i);
+
+// while — пока условие истинно
+let n = 5;
+while (n &gt; 0) { console.log(n); n--; }
+
+// do...while — тело выполнится хотя бы один раз
+let x = 0;
+do { x++; } while (x &lt; 3);
+
+// for...in — ключи объекта
+const scores = { math: 5, physics: 4 };
+for (const subject in scores) console.log(subject, scores[subject]);
+
+// for...of — значения итерируемого
+for (const letter of 'JS') console.log(letter);            // J, S
+for (const [k, v] of Object.entries(scores)) console.log(k, v);
+for (const item of new Set([1, 2, 2, 3])) console.log(item); // 1, 2, 3
+
+// for await...of — асинхронные итерируемые
+async function readStream(stream) {
+  for await (const chunk of stream) console.log(chunk);
+}
+
+// forEach — метод массива (не оператор)
+[10, 20].forEach((value, index) =&gt; console.log(index, value));
+
+// генератор как итерируемое
+function* range(from, to) { for (let i = from; i &lt;= to; i++) yield i; }
+for (const i of range(1, 3)) console.log(i);</code></pre>
+  <p><b>Управление:</b> <code>break</code> — прервать цикл, <code>continue</code> — перейти к следующей итерации; метки (<code>outer: for … break outer;</code>) — для вложенных циклов.</p>
+</article>
+
+<article class="q" id="q20">
+  <h2><span class="num">20</span><span>Ключевые методы массивов: map, filter, reduce, sort, splice, slice</span></h2>
+  <table>
+    <thead><tr><th>Метод</th><th>Что возвращает</th><th>Мутирует ли массив</th><th>Когда уместен</th></tr></thead>
+    <tbody>
+      <tr><td><code>map</code></td><td>Новый массив той же длины (результат преобразования)</td><td>Нет</td><td>Преобразовать каждый элемент (цены → со скидкой, объекты → имена)</td></tr>
+      <tr><td><code>filter</code></td><td>Новый массив отфильтрованных элементов</td><td>Нет</td><td>Отбор по условию (18+, активные, совпадение)</td></tr>
+      <tr><td><code>reduce</code></td><td>Одно значение любого типа</td><td>Нет</td><td>Сумма/среднее, группировка, словарь, объединение</td></tr>
+      <tr><td><code>sort</code></td><td>Тот же массив (мутированный)</td><td><b>Да</b></td><td>Сортировка (всегда передавайте компаратор)</td></tr>
+      <tr><td><code>splice</code></td><td>Массив удалённых элементов</td><td><b>Да</b></td><td>Удалить/вставить/заменить по индексу</td></tr>
+      <tr><td><code>slice</code></td><td>Новый массив — поверхностная копия части [start, end)</td><td>Нет</td><td>Копия массива, «отрезать» диапазон</td></tr>
+    </tbody>
+  </table>
+  <p>Современные аналоги без мутации: <code>toSorted</code>, <code>toSpliced</code>, <code>toReversed</code> возвращают новый массив. <code>sort</code> по умолчанию сортирует <i>как строки</i> — для чисел нужен <code>(a, b) =&gt; a - b</code>. <code>splice</code> может вставлять (<code>arr.splice(i, 0, x)</code>) и заменять (<code>arr.splice(i, 1, x)</code>). <code>slice</code> принимает отрицательные индексы (с конца) и не трогает исходник.</p>
+  <pre><code>const nums = [1, 2, 3, 4, 5];
+nums.map(x =&gt; x * 2);                 // [2, 4, 6, 8, 10]
+nums.filter(x =&gt; x % 2 === 0);        // [2, 4]
+nums.reduce((acc, x) =&gt; acc + x, 0);  // 15
+
+const people = [{ n: 'B', a: 2 }, { n: 'A', a: 1 }];
+people.sort((p1, p2) =&gt; p1.a - p2.a); // мутирует и возвращает тот же массив
+
+const arr = [1, 2, 3, 4, 5];
+arr.splice(1, 2);   // вернул [2, 3], arr стал [1, 4, 5]
+arr.slice(0, 2);    // [1, 4], arr не изменён</code></pre>
+</article>
+
+<article class="q" id="q21">
+  <h2><span class="num">21</span><span>Ключевые методы массивов (повтор вопроса 20)</span></h2>
+  <div class="dup">Формулировка полностью совпадает с вопросом 20 — полный ответ с таблицей и примерами находится <a href="#q20">там</a> (map, filter, reduce — не мутируют и возвращают новые значения; sort и splice — мутируют; slice — копия без мутации).</div>
+</article>
+
+<article class="q" id="q22">
+  <h2><span class="num">22</span><span>Специфика Bootstrap: философия, размер CSS, скорость, поддерживаемость</span></h2>
+  <p><b>Философия:</b> mobile-first, набор готовых классов-утилит, 12-колоночная сетка (<code>container</code>, <code>row</code>, <code>col-*</code>), библиотека компонентов (навбар, карточки, модалки, формы), с 5-й версии — без jQuery, с CSS-переменными и утилитами. Идея — собирать интерфейс из готовых блоков и не писать CSS с нуля.</p>
+  <p><b>Размер итогового CSS:</b> <code>bootstrap.min.css</code> — порядка 200–250 КБ (≈30–40 КБ в gzip, зависит от версии); JS-бандл — десятки КБ. Можно подключать только нужные части при сборке (tree-shaking/npm-импорты), но при CDN тянется всё.</p>
+  <p><b>Скорость разработки:</b> высокая — прототип за часы, адаптив из коробки, документация и примеры; но уникальный дизайн требует переопределений и «борьбы» с фреймворком.</p>
+  <p><b>Поддерживаемость:</b> плюс — единый стиль, сообщество, обновления; минус — мажорные версии ломают API (4 → 5), кастомизация через <code>!important</code> ухудшает поддержку, «бутстраповский» вид узнаваем.</p>
+  <p><b>Когда уместен:</b> MVP, лендинги, админки, внутренние системы, проекты с жёсткими сроками и без дизайнера. <b>Когда нет:</b> уникальный брендовый дизайн, жёсткие требования к скорости/размеру бандла, нестандартные раскладки.</p>
+</article>
+<article class="q" id="q23">
+  <h2><span class="num">23</span><span>Flexbox и Grid: сравнение</span></h2>
+  <table>
+    <thead><tr><th></th><th>Flexbox</th><th>Grid</th></tr></thead>
+    <tbody>
+      <tr><td><b>Назначение</b></td><td>Одномерная раскладка: строка или столбец</td><td>Двумерная раскладка: строки и столбцы</td></tr>
+      <tr><td><b>Оси</b></td><td>main (в направлении оси) / cross (перпендикулярно)</td><td>columns / rows (две независимые оси)</td></tr>
+      <tr><td><b>Выравнивание</b></td><td><code>justify-content</code>, <code>align-items</code>, <code>align-content</code></td><td><code>justify-content/items</code>, <code>align-content/items</code>, <code>place-items</code></td></tr>
+      <tr><td><b>Перенос</b></td><td>Встроено (<code>flex-wrap</code>)</td><td>Через сетку (явный перенос строк)</td></tr>
+      <tr><td><b>Единицы</b></td><td><code>flex-grow/shrink/basis</code>, <code>gap</code></td><td><code>fr</code>, <code>minmax</code>, <code>auto-fit/auto-fill</code>, <code>grid-template-areas</code></td></tr>
+      <tr><td><b>Где сильнее</b></td><td>Навбар, тулбар, карточка, центрирование, вертикально равные колонки в строке, «прижать футер к низу»</td><td>Сетка карточек, галереи, макет страницы (header/sidebar/main/footer), журнальная сетка, формы</td></tr>
+    </tbody>
+  </table>
+  <p><b>Практическое правило:</b> Grid — для каркаса страницы (двумерный макет), Flex — для компонентов внутри (одномерная раскладка). Они совместимы: Grid задаёт сетку, Flex — раскладку внутри ячейки.</p>
+</article>
+
+<article class="q" id="q24">
+  <h2><span class="num">24</span><span>var, let и const</span></h2>
+  <table>
+    <thead><tr><th></th><th>var</th><th>let</th><th>const</th></tr></thead>
+    <tbody>
+      <tr><td><b>Область видимости</b></td><td>Функциональная (на верхнем уровне — глобальная)</td><td>Блочная (<code>{ … }</code>)</td><td>Блочная</td></tr>
+      <tr><td><b>Хоастинг</b></td><td>Поднимается, инициализируется <code>undefined</code></td><td>Поднимается, но находится в TDZ</td><td>Поднимается, в TDZ</td></tr>
+      <tr><td><b>Повторное объявление</b></td><td>Разрешено</td><td><b>Запрещено</b> в той же области</td><td><b>Запрещено</b></td></tr>
+      <tr><td><b>Переприсваивание</b></td><td>Да</td><td>Да</td><td><b>Нет</b> (ссылка на значение фиксирована, но объект/массив мутировать можно)</td></tr>
+      <tr><td><b>Глобальность</b></td><td>Свойство <code>window</code></td><td>Не свойство <code>window</code></td><td>Не свойство <code>window</code></td></tr>
+    </tbody>
+  </table>
+  <p><b>Почему современные проекты используют let/const:</b> предсказуемость (блочная область, TDZ ловит ошибки до выполнения), отсутствие глобального загрязнения, намерение (<code>const</code> — «не переинициализируй меня»), совместимость со статическим анализом.</p>
+  <pre><code>// типичная ошибка var в цикле
+for (var i = 0; i &lt; 3; i++) {
+  setTimeout(() => console.log(i), 100); // 3, 3, 3
+}
+for (let i = 0; i &lt; 3; i++) {
+  setTimeout(() => console.log(i), 100); // 0, 1, 2
+}</code></pre>
+</article>
+
+<article class="q" id="q25">
+  <h2><span class="num">25</span><span>Обычные и стрелочные функции</span></h2>
+  <table>
+    <thead><tr><th></th><th>Обычная</th><th>Стрелочная</th></tr></thead>
+    <tbody>
+      <tr><td><b>this</b></td><td>Динамический (место вызова): в методе — объект-владелец, в строгом режиме при вызове без объекта — <code>undefined</code></td><td>Лексический (из внешней области), нельзя перепривязать</td></tr>
+      <tr><td><b>arguments</b></td><td>Есть объект <code>arguments</code></td><td>Нет → <code>(...args)</code></td></tr>
+      <tr><td><b>Конструктор</b></td><td>Можно <code>new</code></td><td><b>Нельзя</b> (TypeError)</td></tr>
+      <tr><td><b>prototype</b></td><td>Есть свойство <code>prototype</code></td><td>Нет</td></tr>
+      <tr><td><b>Хоастинг</b></td><td><code>function foo(){}</code> поднимается</td><td>Нет (TDZ)</td></tr>
+      <tr><td><b>this в обработчике</b></td><td><code>event.currentTarget</code>/<code>this</code> = элемент</td><td><b>Не</b> = элемент (лексический)</td></tr>
+    </tbody>
+  </table>
+  <p>Стрелочные удобны для колбэков и коротких функций; обычные — для методов объектов/классов, конструкторов, с сохранением настоящего <code>this</code>; <code>function foo() { return { a: 1 }; }</code> в стрелочной форме — <code>() =&gt; ({ a: 1 })</code>.</p>
+</article>
+
+<article class="q" id="q26">
+  <h2><span class="num">26</span><span>Способы итерации: for, for...in, for...of, forEach</span></h2>
+  <table>
+    <thead><tr><th>Способ</th><th>Что перебирает</th><th>Когда использовать</th></tr></thead>
+    <tbody>
+      <tr><td><code>for (let i = 0; i &lt; n; i++)</code></td><td>Индексы, полный контроль</td><td>Везде, где нужна переменная-счётчик, <code>break/continue</code></td></tr>
+      <tr><td><code>for...in</code></td><td>Ключи объекта (включая унаследованные)</td><td>Объекты с произвольными ключами; не для массивов</td></tr>
+      <tr><td><code>for...of</code></td><td>Значения итерируемого (массивы, строки, Map, Set, NodeList)</td><td>Перебор значений; <code>break/continue</code>; поддерживает <code>for await...of</code></td></tr>
+      <tr><td><code>forEach</code></td><td>Значения массива (колбэк)</td><td>Побочные эффекты; нельзя <code>break</code> (кроме исключения)</td></tr>
+    </tbody>
+  </table>
+  <p>Массив: <code>for...of</code> или <code>for</code>; объект: <code>for...in</code> или <code>Object.entries</code> + <code>for...of</code>; функциональный стиль: <code>map/filter/reduce</code>.</p>
+</article>
+
+<article class="q" id="q27">
+  <h2><span class="num">27</span><span>Функциональные и классовые компоненты</span></h2>
+  <p><b>Речь о React</b> (компоненты UI). Оба типа принимают <code>props</code> и возвращают JSX.</p>
+  <p><b>Функциональный компонент</b> — обычная функция <code>function Button({ label }) { return &lt;button&gt;{label}&lt;/button&gt;; }</code>. В современном React (с 16.8) используется с хуками (<code>useState</code>, <code>useEffect</code>, <code>useContext</code>) — заменяет <code>state</code> и жизненный цикл. Меньше кода, легче тестировать, более легко читать; рекомендованная официальными документами форма.</p>
+  <p><b>Классовый компонент</b> — <code>class Button extends React.Component { /* render(), state, lifecycle methods */ }</code>. Состояния и методы жизненного цикла (<code>componentDidMount</code>, <code>componentDidUpdate</code>) выражены явно, <code>this</code>-bound функции. Сейчас — в основном для legacy-проектов.</p>
+  <p><b>Сводно:</b> функциональные + хуки — современный стандарт; классовые — для унаследованного кода.</p>
+</article>
+
+<article class="q" id="q28">
+  <h2><span class="num">28</span><span>Типы данных JavaScript</span></h2>
+  <p><b>Примитивы (7):</b> <code>string</code>, <code>number</code> (плававающая точка IEEE 754, включая <code>NaN</code>), <code>bigint</code>, <code>boolean</code>, <code>undefined</code>, <code>symbol</code>, <code>null</code>. <b>Ссылочные:</b> всё остальное — объекты, массивы, функции, даты, Map, Set…</p>
+  <p><b>Копирование и передача:</b> примитивы — по значению; объекты — копируется <i>ссылка</i>, мутация видна всем; передача в функцию — как значение (ссылка на объект). Переприсваивание новой ссылки не меняет исходный объект.</p>
+  <p><b>Подводные камни:</b> <code>typeof null === 'object'</code> (историческая ошибка), <code>typeof NaN === 'number'</code>, <code>typeof [] === 'object'</code>; <code>NaN !== NaN</code> — сравнивать только <code>Number.isNaN()</code>; <code>===</code> против <code>==</code>: <code>==</code> приводит типы (<code>'1' == 1</code> → true, <code>null == undefined</code> → true, <code>[] == ![]</code> → true), <code>===</code> — без приведения (всегда в современном коде).</p>
+  <p><b>Неявное приведение:</b> <code>'5' + 1</code> → <code>'51'</code>, <code>'5' - 1</code> → <code>4</code>, <code>'42px' - 0</code> → <code>NaN</code>, <code>+'42'</code> → <code>42</code>, <code>Boolean('')</code> → <code>false</code>, <code>Boolean([])</code> → <code>true</code>, <code>Boolean('0')</code> → <code>true</code>, <code>Boolean(0)</code> → <code>false</code>, <code>null == 0</code> → <code>false</code>, <code>null &gt;= 0</code> → <code>true</code>.</p>
+</article>
+<article class="q" id="q29">
+  <h2><span class="num">29</span><span>Цветовой круг Иттона</span></h2>
+  <p><b>Цветовой круг Иттона</b> — модель гармонии цвета из книги Иоганнеса Иттена «Искусство цвета»: 12-частный круг. Первичные цвета (художественные, не RGB): жёлтый, красный, синий. Вторичные (смешение двух первичных): оранжевый, зелёный, фиолетовый. Третичные — между первичным и вторичным (жёлто-оранжевый, красно-оранжевый и т. д.).</p>
+  <p><b>Схемы гармонии:</b> комплементарная (противоположные цвета круга), аналогичная (соседние), триада (равносторонний треугольник), тетрада (квадрат), сплит-комплементарная. Иттен также описал 7 видов контраста: цветовой, светлотный, холодный/тёплый, дополнительных цветов, симультанный, по насыщенности, по площади.</p>
+  <p><b>В вебе:</b> используется как основа подбора палитр: база + акцент, правило 60-30-10, проверка на контраст и различимость для дальтоников.</p>
+</article>
+
+<article class="q" id="q30">
+  <h2><span class="num">30</span><span>CSS-анимации и переходы: transition vs @keyframes/animation</span></h2>
+  <p><b>transition</b> — плавный переход между двумя состояниями (<code>:hover</code>, <code>:focus</code>, смена класса): из «А» в «Б». Задаётся свойство, длительность, функция времени, задержка. Требует <i>изменения состояния</i>. Пример: <code>transition: transform .25s ease, background-color .25s ease;</code></p>
+  <p><b>@keyframes + animation</b> — многошаговые автономные анимации (от 0% до 100%), циклы (<code>infinite</code>), направление (<code>alternate</code>), задержка, <code>fill-mode</code>, пауза (<code>animation-play-state</code>). Не требуют изменения состояния. Пример: <code>animation: spin 1s linear infinite;</code></p>
+  <p><b>Что анимировать эффективно:</b> <code>transform</code> (translate, scale, rotate) и <code>opacity</code> — они не вызывают перерасчёт layout и (часто) paint, обрабатываются на компоновщике (compositor) и не требуют reflow. <b>Дорогие свойства:</b> <code>width/height/top/left</code> (layout → reflow), <code>box-shadow</code>, <code>background</code>, <code>filter</code> (paint). Для плавности — <code>will-change: transform</code> (точечно), <code>prefers-reduced-motion</code> для отключения анимаций.</p>
+</article>
+
+<article class="q" id="q31">
+  <h2><span class="num">31</span><span>dataset и хранение пользовательских данных в DOM. Риски вставки HTML</span></h2>
+  <p><b>dataset</b> — доступ к атрибутам <code>data-*</code>: <code>&lt;li data-user-id="42" data-role="admin"&gt;</code> → <code>el.dataset.userId</code> (camelCase), <code>el.dataset.role</code>; запись: <code>el.dataset.state = 'open'</code>; удаление: <code>delete el.dataset.state</code>. Значения — всегда строки. Подходит для несложного UI-состояния (id, статус, индекс слайда), но <b>не для секретов</b> — DOM виден пользователю и любому скрипту.</p>
+  <p><b>Риски динамической вставки HTML:</b> XSS — если в <code>innerHTML</code> попадает пользовательский ввод (<code>&lt;img src=x onerror=alert(1)&gt;</code>, <code>javascript:</code>-ссылки). Меры: <code>textContent</code> и <code>createElement</code> вместо <code>innerHTML</code>; санитизация (DOMPurify); экранирование; CSP; <code>Trusted Types</code>; не вставлять непроверенные URL в <code>href/src</code>.</p>
+</article>
+
+<article class="q" id="q32">
+  <h2><span class="num">32</span><span>DOM: эффективная и безопасная работа</span></h2>
+  <p><b>DOM</b> — объектная модель документа: дерево узлов из HTML-разметки, с которым работают через JS (<code>document</code> → <code>html</code> → <code>head/body</code> → элементы, текстовые узлы, комментарии).</p>
+  <p><b>Выбор:</b> <code>getElementById('id')</code> — один элемент, быстрее; <code>querySelector('css')</code> — первый по селектору (гибко); <code>querySelectorAll</code> — <code>NodeList</code> (статический, <code>forEach</code> работает); <code>getElementsByClassName/TagName</code> — «живые» HTMLCollection.</p>
+  <p><b>Создание / вставка / удаление:</b> <code>document.createElement('li')</code> → <code>el.textContent = '…'</code> → <code>list.append(el)</code>, <code>prepend</code>, <code>before</code>/<code>after</code>, <code>replaceWith</code>, <code>remove()</code>. Для массовой вставки — <code>DocumentFragment</code> (один reflow).</p>
+  <p><b>innerHTML vs textContent vs createElement:</b> <code>innerHTML</code> — парсит HTML (удобно, но XSS-риск и дороже); <code>textContent</code> — только текст, безопасно и быстро; <code>createElement</code> + <code>textContent</code> — безопасно и гибко, даёт ссылку на элемент.</p>
+  <pre><code>const list = document.getElementById('list');
+const frag = document.createDocumentFragment();
+['А', 'Б'].forEach(name =&gt; {
+  const li = document.createElement('li');
+  li.textContent = name;      // безопасно, в отличие от innerHTML
+  li.dataset.name = name;
+  frag.append(li);
+});
+list.append(frag);            // одна вставка → одно обновление layout</code></pre>
+</article>
+
+<article class="q" id="q33">
+  <h2><span class="num">33</span><span>Что такое UI (User Interface) в веб-дизайне</span></h2>
+  <p><b>UI (пользовательский интерфейс)</b> — визуальный и интерактивный слой сайта, через который пользователь взаимодействует с продуктом: экраны, элементы управления (кнопки, поля, ссылки), навигация, состояния элементов (обычное, наведение, фокус, нажатие, недоступно, ошибка), обратная связь (загрузчики, уведомления), микрокопирайтинг.</p>
+  <p><b>Цель</b> — сделать взаимодействие понятным, предсказуемым и эффективным. Включает UI-кит: цвета, типографика, сетка, иконки, компоненты и их состояния.</p>
+  <p><b>UI vs UX:</b> UX — весь опыт и логика взаимодействия (исследования, сценарии, структура); UI — его конкретное визуальное воплощение. «UX — это как работает, UI — как выглядит».</p>
+</article>
+
+<article class="q" id="q34">
+  <h2><span class="num">34</span><span>Что такое адаптивная вёрстка в веб-дизайне</span></h2>
+  <p><b>Адаптивная вёрстка</b> — подход, при котором макет подстраивается под ширину экрана и размеры устройства: блоки перестраиваются, изображения сжимаются, шрифты и отступы масштабируются.</p>
+  <p><b>Инструменты:</b> гибкие сетки (%, <code>fr</code>, <code>flex</code>, <code>grid</code>), медиазапросы (<code>@media</code>), относительные единицы (<code>rem</code>, <code>vw/vh</code>, <code>clamp()</code>), гибкие изображения (<code>max-width: 100%</code>, <code>srcset</code>), метатег <code>viewport</code>, контейнерные запросы (<code>@container</code>).</p>
+  <p><b>Типы:</b> резиновая (тянется без переносов), адаптивная (несколько макетов под контрольные точки), отзывчивая/fluid (комбинация). Подходы: mobile-first и desktop-first.</p>
+</article>
+
+<article class="q" id="q35">
+  <h2><span class="num">35</span><span>Что такое анимация в веб-дизайне</span></h2>
+  <p><b>Анимация</b> — движение элементов интерфейса во времени для передачи смысла: обратная связь на действие, направление внимания, показ связи между состояниями (открытие меню, переход между экранами), оживление бренда.</p>
+  <p><b>Виды:</b> микровзаимодействия (hover, нажатие), переходы между экранами/страницами, скролл-анимации (появление блоков, parallax), загрузчики и скелетоны, морфинг.</p>
+  <p><b>Принципы:</b> длительность 150–300 мс для микровзаимодействий, плавная функция времени (ease-out), не мешать чтению, уважать <code>prefers-reduced-motion</code>, анимировать <code>transform</code>/<code>opacity</code>, анимация служит задаче, а не украшению.</p>
+</article>
+<article class="q" id="q36">
+  <h2><span class="num">36</span><span>Что такое брендинг в веб-дизайне</span></h2>
+  <p><b>Брендинг</b> — создание и управление целостным образом бренда: логотип, фирменные цвета и шрифты, графика, иконки, тон общения (tone of voice), слоган, айдентика и её единое применение на всех носителях — от сайта до соцсетей и полиграфии.</p>
+  <p><b>Зачем в вебе:</b> узнаваемость и доверие, отличие от конкурентов, последовательность опыта на всех страницах, эмоциональная связь с аудиторией. Инструменты: брендбук, дизайн-система, единые компоненты.</p>
+</article>
+
+<article class="q" id="q37">
+  <h2><span class="num">37</span><span>Что такое веб-хостинг в веб-дизайне</span></h2>
+  <p><b>Веб-хостинг</b> — услуга размещения сайта на сервере (или в облаке) с постоянным доступом через интернет: дисковое пространство, трафик, домен, SSL-сертификат, почта, базы данных, панель управления.</p>
+  <p><b>Виды:</b> виртуальный (shared), VPS/VDS, выделенный сервер, облачный (IaaS/PaaS), colocation, статический хостинг (GitHub Pages, Netlify, Vercel).</p>
+  <p><b>Критерии выбора:</b> надёжность (uptime), скорость и расположение серверов, поддержка, резервные копии, масштабируемость, безопасность, цена, соответствие требованиям законодательства РФ (152-ФЗ о персональных данных).</p>
+</article>
+
+<article class="q" id="q38">
+  <h2><span class="num">38</span><span>Что такое визуальная иерархия в веб-дизайне</span></h2>
+  <p><b>Визуальная иерархия</b> — порядок, в котором взгляд пользователя воспринимает элементы страницы: сначала главное, затем второстепенное. Достигается размером, контрастом, цветом, насыщенностью шрифта, положением (верх/лево, F- и Z-паттерны), свободным пространством, направляющими линиями и глубиной.</p>
+  <p><b>Правило:</b> один главный фокус на экран; три уровня — primary, secondary, tertiary. Проверяется «прищуром» или размытием: если иерархия читается — она построена верно.</p>
+</article>
+
+<article class="q" id="q39">
+  <h2><span class="num">39</span><span>Делегирование событий: зачем и как, пример</span></h2>
+  <p><b>Делегирование</b> — приём, при котором один обработчик вешается на общего родителя и ловит события детей через <code>event.target</code> / <code>closest()</code>. Работает благодаря всплытию событий.</p>
+  <p><b>Зачем:</b> меньше обработчиков (экономия памяти), автоматически работает для элементов, добавленных в DOM позже, проще управлять списками и таблицами.</p>
+  <p><b>Ограничения:</b> события без всплытия (<code>focus</code>, <code>blur</code>, <code>mouseenter</code>, <code>mouseleave</code>, <code>load</code>) — брать <code>focusin/focusout</code> или <code>capture: true</code>; вложенные обработчики могут остановить всплытие (<code>stopPropagation</code>).</p>
+  <pre><code>list.addEventListener('click', (e) =&gt; {
+  const btn = e.target.closest('.delete-btn');
+  if (!btn || !list.contains(btn)) return;
+  btn.closest('li').remove();
+});</code></pre>
+</article>
+
+<article class="q" id="q40">
+  <h2><span class="num">40</span><span>Дизайн интерфейса (UI) — повтор вопроса 33</span></h2>
+  <div class="dup">Та же тема, что и вопрос 33 («Что такое UI»). Полный ответ — <a href="#q33">здесь</a>. Кратко: UI — визуальный и интерактивный слой продукта: экраны, элементы управления, их состояния и обратная связь; в отличие от UX, отвечает на вопрос «как это выглядит и работает», а не «какой опыт получает пользователь».</div>
+</article>
+
+<article class="q" id="q41">
+  <h2><span class="num">41</span><span>Дизайн пользовательского опыта (UX)</span></h2>
+  <p><b>UX (User Experience)</b> — совокупный опыт пользователя при взаимодействии с продуктом: насколько продукт полезен, понятен, удобен, быстр, доступен и приятен.</p>
+  <p><b>Что включает:</b> исследование (интервью, опросы, анализ конкурентов), персонажи, сценарии и CJM (карта пути пользователя), информационную архитектуру, прототипирование, юзабилити-тестирование, метрики (конверсия, время выполнения задач, удовлетворённость).</p>
+  <p><b>Принцип:</b> user-centered design — проектирование от пользователя и его задач, итеративно: исследование → проектирование → тест → улучшение. UX шире UI: UX — весь опыт, UI — его визуальная часть.</p>
+</article>
+
+<article class="q" id="q42">
+  <h2><span class="num">42</span><span>Дизайн-система и её связь с CSS-фреймворком</span></h2>
+  <p><b>Дизайн-система</b> — единый источник правды для дизайна и кода: принципы, дизайн-токены (цвет, типографика, отступы, радиусы, тени), библиотека компонентов с состояниями, паттерны, правила использования и документация. Позволяет команде делать согласованные интерфейсы и ускорять разработку.</p>
+  <p><b>CSS-фреймворк</b> (Bootstrap, Tailwind, Foundation) — готовая библиотека классов, компонентов и утилит. Это <i>инструмент реализации</i>, а не сама дизайн-система: фреймворк не знает про ваш бренд, правила и процессы.</p>
+  <p><b>Соотношение:</b> фреймворк может быть фундаментом дизайн-системы (сетка, базовые компоненты), поверх которого настраивают токены (CSS-переменные) и добавляют фирменные компоненты; дизайн-система добавляет бренд, правила, документацию и единые процессы для дизайнеров и разработчиков.</p>
+</article>
+
+<article class="q" id="q43">
+  <h2><span class="num">43</span><span>Динамический CSS: сравнение способов</span></h2>
+  <table>
+    <thead><tr><th>Способ</th><th>Как работает</th><th>Плюсы / минусы</th></tr></thead>
+    <tbody>
+      <tr><td><b>CSS-переменные</b></td><td><code>--color: #2563eb</code>, <code>color: var(--color)</code>; меняются через класс на <code>:root</code> или из JS</td><td>Темы, наследование, runtime-изменение; без пересборки</td></tr>
+      <tr><td><b>Классы-модификаторы</b></td><td><code>.btn--active</code>, <code>.is-open</code>, <code>[aria-pressed="true"]</code></td><td>Понятно, кэшируется; много классов</td></tr>
+      <tr><td><b>style-атрибут</b></td><td><code>el.style.width = '200px'</code></td><td>Точечно и быстро; инлайновый приоритет, плохо масштабируется</td></tr>
+      <tr><td><b>CSS-in-JS</b></td><td>styled-components, emotion: стили в JS-файлах, динамика по пропсам</td><td>Инкапсуляция, динамика; вес бандла, сложнее SSR</td></tr>
+      <tr><td><b>@media / @container / @supports</b></td><td>Условия: вьюпорт, размер контейнера, поддержка свойства</td><td>Адаптив и прогрессивное улучшение — декларативно</td></tr>
+    </tbody>
+  </table>
+  <p><b>@container</b> — стили по ширине родителя-контейнера (<code>container-type: inline-size</code> + <code>@container (min-width: 400px)</code>), не окна. <b>@supports</b> — <code>@supports (display: grid) { … }</code> — проверка поддержки технологии. <b>@media</b> — вьюпорт, тема, ориентация, плотность пикселей.</p>
+</article>
+<article class="q" id="q44">
+  <h2><span class="num">44</span><span>Компонентный подход к разметке</span></h2>
+  <p><b>Компонентный подход</b> — разделение интерфейса на независимые, переиспользуемые блоки (header, card, button, form) с чётким интерфейсом входа (props, атрибуты) и обязательным контрактом.</p>
+  <p><b>Влияние на семантику:</b> один раз правильный <code>&lt;button&gt;</code>/<code>&lt;article&gt;</code>/<code>&lt;nav&gt;</code> даёт доступность всем экранам; наоборот, переиспользование «правильного по виду» <code>&lt;div&gt;</code> усиливает семантический мусор — заголовки, кнопки и формы нельзя подменять визуально похожими блоками.</p>
+  <p><b>Влияние на доступность:</b> компоненты должны самостоятельно обеспечивать семантику (<code>aria-label</code>, <code>aria-expanded</code>, <code>aria-pressed</code>), клавиатурную навигацию, фокус, состояния (focus-visible), уникальные id (<code>useId</code>), заголовочную иерархию и landmark-роли. Полиморфные компоненты (<code>as/prop</code>) сохраняют смысл разметки (кнопка/ссылка/заголовок).</p>
+</article>
+
+<article class="q" id="q45">
+  <h2><span class="num">45</span><span>Контент-менеджмент в веб-дизайне</span></h2>
+  <p><b>Контент-менеджмент</b> — управление контентом сайта на протяжении всего жизненного цикла: планирование (контент-план), создание (тексты, фото, видео), редактирование, публикация, обновление, архивирование, мониторинг.</p>
+  <p><b>В дизайне:</b> контент первичен — макеты строятся на реальных текстах (не «lorem ipsum»), предусматриваются бюджетная длина текста, пустые состояния, поля <code>alt</code>, длинные заголовки. Инструменты: CMS (WordPress, 1С-Битрикс, Tilda), регламенты, контент-план, роли и права редакторов, SEO-требования.</p>
+</article>
+
+<article class="q" id="q46">
+  <h2><span class="num">46</span><span>Концепция дизайна веб-сайта</span></h2>
+  <p><b>Концепция</b> — идейное и визуальное решение: тема, настроение, стиль, метафора, ключевые образы, принцип построения интерфейса. Документ содержит: цель и задача сайта, портрет аудитории, референсы/мудборды, палитру, типографику, тон общения, принципы композиции, связку с брендом.</p>
+  <p><b>Этап:</b> исследование → 2–3 варианта концепции → выбор → детализация в UI-кит и макеты. Концепция без деталей — слишком вдохновляющая; слишком подробная — дублирует UI-кит.</p>
+</article>
+
+<article class="q" id="q47">
+  <h2><span class="num">47</span><span>Мобильный дизайн</span></h2>
+  <p><b>Мобильный дизайн</b> — проектирование в первую очередь для смартфонов и планшетов: ограниченный экран, палец вместо мыши, отвлекаемость и контекст использования, одна рука, нестабильная сеть, батарея.</p>
+  <p><b>Требования:</b> большие тач-цели (не меньше 44–48 px), крупные шрифты (16 px+), упрощённая навигация (бургер, bottom navigation), минимум ввода (автозаполнение, фокус), быстрые страницы (&lt; 2–3 с), гибкие изображения, <code>viewport</code>, safe-area, тестирование на реальных устройствах. Гайдлайны: Apple HIG (44 pt), Material Design (48 dp).</p>
+  <p><b>Подходы:</b> mobile-first, адаптивность, PWA (если нужна работа офлайн), нативные приложения (если нужны жесты/камера/NFC).</p>
+</article>
+
+<article class="q" id="q48">
+  <h2><span class="num">48</span><span>Позиционирование и stacking context</span></h2>
+  <p><b>Позиционирование:</b> <code>static</code> — по умолчанию, в «нормальном потоке» (top/left игнорируются); <code>relative</code> — сдвиг относительно своего места, поток сохраняется, становится опорой для absolute, <code>z-index</code> работает; <code>absolute</code> — относительно ближайшего позиционированного предка (не static), выпадает из потока, размеры по содержимому; <code>fixed</code> — относительно вьюпорта, не прокручивается (ломается предком с <code>transform</code>); <code>sticky</code> — гибрид relative+fixed, липнет в пределах родителя при скролле (нужно задавать <code>top</code>/<code>bottom</code>).</p>
+  <p><b>z-index</b> — порядковый номер слоя; работает только для позиционированных элементов (или участников stacking context); при равных значениях — порядок DOM (кто позже — тот выше); <code>z-index: auto</code> (дефолт).</p>
+  <p><b>Stacking context</b> (контекст наложения) — отдельная «коробка» с собственным порядком слоёв; создаётся элементом с <code>position</code> + <code>z-index != auto</code>, детьми flex/grid с <code>z-index</code>, <code>opacity &lt; 1</code>, <code>transform != none</code>, <code>filter</code>, <code>will-change</code>, <code>isolation: isolate</code>, <code>contain</code>, <code>mix-blend-mode</code>. Элемент внутри контекста не может «переехать» выше элемента внешнего контекста — поэтому <code>z-index: 9999</code> «не работает» внутри прозрачного родителя.</p>
+</article>
+
+<article class="q" id="q49">
+  <h2><span class="num">49</span><span>Пользовательский интерфейс — повтор вопроса 33</span></h2>
+  <div class="dup">Та же тема, что и вопрос 33 («Что такое UI»). Полный ответ — <a href="#q33">здесь</a>. Кратко: UI — визуальный и интерактивный слой продукта: экраны, элементы управления, навигация, состояния элементов и обратная связь; в отличие от UX, он отвечает за интерфейс пользователя, а не за весь опыт.</div>
+</article>
+
+<article class="q" id="q50">
+  <h2><span class="num">50</span><span>Принцип «меньше — значит больше»</span></h2>
+  <p><b>Принцип «меньше — значит больше»</b> (Мис ван дер Роэ) — дизайн без лишних элементов: меньше цветов, шрифтов, деталей, украшений — и без ошибок. Веб-применение: один приоритетный CTA, ограниченная палитра (60-30-10), 1–2 шрифта, большие поля и воздух, простое меню, иконка + подпись, упрощённая навигация.</p>
+  <p><b>Зачем:</b> фокусируется взгляд на главном, снижается когнитивная нагрузка, быстрее рендерится, легче поддерживать; бренд становится узнаваемым.</p>
+  <p><b>Критерий:</b> «Если убрать этот элемент — станет лучше?». Но не убивать доступность — контраст, подписи и фокус остаются.</p>
+</article>
+<article class="q" id="q51">
+  <h2><span class="num">51</span><span>Принцип «типографика первым»</span></h2>
+  <p><b>«Типографика первым» (typography-first)</b> — подход, при котором макет начинается с текста: сначала выстраиваются иерархия заголовков, читаемость и ритм строк, а изображения и декор — потом. Контент — главная сущность страницы.</p>
+  <p><b>На практике:</b> модульная шкала размеров (1.25/1.333), контраст уровней, длина строки 45–75 символов, межстрочный 1.4–1.6, не более двух шрифтов (исключение — техно-типографика бренда), вертикальный ритм, шрифтовая пара «заголовок + текст», веб-шрифты в формате <code>woff2</code> с <code>font-display: swap</code>.</p>
+  <p><b>Почему:</b> пользователь читает текст, а не картинки; иерархия и ритм определяют, будет ли страница понятна.</p>
+</article>
+
+<article class="q" id="q52">
+  <h2><span class="num">52</span><span>Прототипирование</span></h2>
+  <p><b>Прототипирование</b> — создание упрощённой модели будущего продукта для проверки идей и сценариев до финального дизайна и разработки.</p>
+  <p><b>Уровни:</b> бумажный (наброски), low-fi wireframe (серые блоки), mid-fi, hi-fi (визуально близкий к финалу) и кликабельный прототип (Figma).</p>
+  <p><b>Зачем:</b> проверить структуру, сценарии и юзабилити на дешёвом этапе, согласовать с заказчиком, выявить проблемы до вёрстки. Прототип тестируется с пользователями (5–8 человек) и итерируется.</p>
+</article>
+
+<article class="q" id="q53">
+  <h2><span class="num">53</span><span>Типографика в веб-дизайне</span></h2>
+  <p><b>Типографика</b> — искусство и правила оформления текста: выбор шрифта, кегля, межстрочного интервала (интерлиньяжа), трекинга и кернинга, выравнивания, контраста и иерархии.</p>
+  <p><b>Классификация шрифтов:</b> антиква (serif), гротеск (sans-serif), брусковые (slab), рукописные (script), моноширинные (monospace). В вебе: <code>rem/em</code>, <code>line-height</code>, <code>letter-spacing</code>, <code>font-display: swap</code>, системные стеки как fallback.</p>
+  <p><b>Правила:</b> одна шрифтовая пара, не более 2–3 размеров на экран, читаемая длина строки, контраст текста и фона, иерархия заголовков <code>h1</code>–<code>h6</code>, не набирать всё прописными, избегать «текста-картинки».</p>
+</article>
+
+<article class="q" id="q54">
+  <h2><span class="num">54</span><span>Функции: именованные, стрелочные, короткое замыкание (&amp;&amp;, ||, ??), тернарный оператор</span></h2>
+  <p><b>Именованная функция (function declaration)</b> — <code>function sum(a, b) { return a + b; }</code>; поднимается (hoisting), имеет <code>this</code> и <code>arguments</code>.</p>
+  <p><b>Функциональное выражение</b> — <code>const sum = function (a, b) { return a + b; };</code>; не поднимается; имя может быть для рекурсии.</p>
+  <p><b>Стрелочная функция</b> — <code>const sum = (a, b) =&gt; a + b;</code>; лексический <code>this</code>, без <code>arguments</code>, нельзя <code>new</code>. Короткое тело — без <code>{}</code> и <code>return</code>; возврат объекта — <code>() =&gt; ({ a: 1 })</code>.</p>
+  <p><b>Короткое замыкание:</b> <code>a &amp;&amp; b</code> — если <code>a</code> ложно, вернёт <code>a</code>, иначе <code>b</code> (условное выполнение: <code>isReady &amp;&amp; render()</code>); <code>a || b</code> — если <code>a</code> истинно, вернёт <code>a</code>, иначе <code>b</code> (значение по умолчанию: <code>name || 'Гость'</code>); <code>a ?? b</code> — вернёт <code>b</code> только если <code>a</code> — <code>null</code>/<code>undefined</code> (в отличие от <code>||</code>, не срабатывает на <code>0</code>, <code>''</code>, <code>false</code>).</p>
+  <p><b>Тернарный оператор:</b> <code>условие ? значение1 : значение2</code> — это выражение (можно присвоить). Пример: <code>const status = mark &gt;= 3 ? 'сдано' : 'не сдано';</code></p>
+</article>
+
+<article class="q" id="q55">
+  <h2><span class="num">55</span><span>Цветовая гамма в веб-дизайне</span></h2>
+  <p><b>Цветовая гамма</b> — совокупность цветов и оттенков, согласованных с брендом и задачей: базовые, акцентные, фоновые, нейтральные и семантические (успех/предупреждение/ошибка/информация).</p>
+  <p><b>Правила:</b> правило 60-30-10 (доминанта/поддержка/акцент), 1–3 основных цвета, контраст текста не ниже WCAG AA (4.5:1), тёмная и светлая темы, проверка на дальтонизм, ограничение насыщенности. Схемы по кругу Иттона: монохромная, аналогичная, комплементарная, триада.</p>
+</article>
+
+<article class="q" id="q56">
+  <h2><span class="num">56</span><span>float: история и современность</span></h2>
+  <p><b>float</b> — CSS-свойство, при котором элемент прижимается к левому или правому краю, а остальное содержимое (текст) обтекает его. Исторически (до Flexbox/Grid) использовалось для вёрстки колонок: float + <code>clearfix</code> для родителя.</p>
+  <p><b>Почему отказались:</b> элементы выпадают из нормального потока, высота родителя схлопывается, нужны <code>clear</code>/clearfix, сложно управлять выравниванием, порядком, <code>gap</code> и адаптивностью. Flexbox/Grid решают это декларативно и предсказуемо.</p>
+  <p><b>Где float уместен сегодня:</b> обтекание текстом картинки в статье (изображение слева, текст справа), буквица (drop cap), редкие editorial-раскладки; для этого же есть <code>shape-outside</code>. <code>float: left/right</code>, <code>clear: both</code>, <code>display: flow-root</code> (BFC) для родителя.</p>
+</article>
+
+<article class="q" id="q57">
+  <h2><span class="num">57</span><span>Юзабилити web-сайтов и приложений для мобильных устройств</span></h2>
+  <p><b>Контекст мобильного использования:</b> маленький экран, управление пальцем, одна рука, отвлечённость, нестабильная сеть, экономия батареи.</p>
+  <p><b>Принципы:</b> тач-цели не менее 44–48 px; читаемые шрифты от 16 px; простая навигация (бургер, нижняя панель); минимум ввода (автозаполнение, «показать пароль», маски); обратная связь (состояния загрузки, ошибки); быстрая загрузка и оптимизированные изображения; работа при плохой сети; отсутствие зависимости от hover; жесты; доступность (WCAG, VoiceOver/TalkBack); safe-area.</p>
+  <p><b>Проверка:</b> тестирование на реальных устройствах, Lighthouse, юзабилити-тесты, гайдлайны Apple HIG и Material Design, метрики (время до интерактива, доля отказов, конверсия).</p>
+</article>
+
+
+
+
+
+
+
+
+</main>
+</div>
+<footer class="foot">Файл с ответами на теоретические вопросы экзамена ПМ04. Примеры кода проверялись в Node.js и браузере.</footer>
+</body>
+</html>
