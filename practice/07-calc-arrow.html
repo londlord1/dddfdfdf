@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Задача 07 — стрелочная функция calc</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6fa;color:#1a1d21;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.page{max-width:980px;margin:0 auto;padding:22px 16px 40px}
+.eyebrow{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#64748b;margin:0 0 4px}
+h1{font-size:clamp(22px,3vw,30px);line-height:1.2;margin:0 0 10px}
+.task{background:#fff;border:1px solid #e2e8f0;border-left:4px solid #1f4fbf;border-radius:10px;padding:12px 16px;margin:0 0 16px;color:#334155}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:16px 18px;margin:0 0 16px}
+.card h2{font-size:17px;margin:0 0 10px;color:#0f172a}
+pre{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:12px 14px;overflow:auto;font-size:13.5px;line-height:1.55;margin:0}
+code{font-family:ui-monospace,Consolas,monospace}
+.out{background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px;font-family:ui-monospace,Consolas,monospace;font-size:13.5px;line-height:1.8;white-space:pre-wrap}
+.note{background:#eaf4ff;border:1px solid #bcd8ff;border-radius:10px;padding:10px 12px;font-size:14px}
+</style>
+</head>
+<body>
+<main class="page">
+  <p class="eyebrow">Практика ПМ04 · задача 07</p>
+  <h1>calc(a, b, op = "+")</h1>
+  <p class="task"><b>Условие.</b> Написать стрелочную функцию <code>calc(a, b, op = "+")</code>, которая поддерживает <code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>. При неизвестной операции возвращает <code>"?"</code>.</p>
+
+  <section class="card">
+    <h2>Решение</h2>
+<pre><code>const calc = (a, b, op = '+') =&gt; {
+  switch (op) {
+    case '+': return a + b;
+    case '-': return a - b;
+    case '*': return a * b;
+    case '/': return a / b;
+    default:  return '?';
+  }
+};
+
+calc(2, 3);        // 5     — op по умолчанию '+'
+calc(10, 4, '*');  // 40
+calc(7, 2, '-');   // 5
+calc(8, 2, '/');   // 4
+calc(1, 2, '^');   // '?'   — неизвестная операция</code></pre>
+  </section>
+
+  <section class="card">
+    <h2>Результат</h2>
+    <div class="out" id="out"></div>
+  </section>
+
+  <p class="note">Параметр по умолчанию <code>op = "+"</code> подставляется при вызове без третьего аргумента. Деление на 0 в JS даёт <code>Infinity</code> — это штатное поведение; если нужна своя реакция, добавьте проверку <code>if (b === 0) return '?'</code>.</p>
+</main>
+
+<script>
+const calc = (a, b, op = '+') => {
+  switch (op) {
+    case '+': return a + b;
+    case '-': return a - b;
+    case '*': return a * b;
+    case '/': return a / b;
+    default:  return '?';
+  }
+};
+
+const cases = [
+  ['calc(2, 3)', calc(2, 3)],
+  ["calc(10, 4, '*')", calc(10, 4, '*')],
+  ["calc(7, 2, '-')", calc(7, 2, '-')],
+  ["calc(8, 2, '/')", calc(8, 2, '/')],
+  ["calc(1, 2, '^')", calc(1, 2, '^')],
+];
+document.getElementById('out').textContent = cases.map(([k, v]) => k + ' → ' + JSON.stringify(v)).join('\n');
+</script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Задача 25 — объект user</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6fa;color:#1a1d21;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.page{max-width:840px;margin:0 auto;padding:22px 16px 40px}
+.eyebrow{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#64748b;margin:0 0 4px}
+h1{font-size:clamp(22px,3vw,30px);line-height:1.2;margin:0 0 10px}
+.task{background:#fff;border:1px solid #e2e8f0;border-left:4px solid #1f4fbf;border-radius:10px;padding:12px 16px;margin:0 0 16px;color:#334155}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:16px 18px;margin:0 0 16px}
+.card h2{font-size:17px;margin:0 0 10px;color:#0f172a}
+pre{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:12px 14px;overflow:auto;font-size:13.5px;line-height:1.55;margin:0}
+code{font-family:ui-monospace,Consolas,monospace}
+.out{background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px;font-family:ui-monospace,Consolas,monospace;font-size:13.5px;line-height:1.8;white-space:pre-wrap}
+button{padding:10px 22px;border:0;border-radius:8px;background:#1f4fbf;color:#fff;font:600 15px/1.4 inherit;cursor:pointer;margin:0 8px 8px 0}
+button:hover{background:#17409b}
+.note{background:#eaf4ff;border:1px solid #bcd8ff;border-radius:10px;padding:10px 12px;font-size:14px}
+</style>
+</head>
+<body>
+<main class="page">
+  <p class="eyebrow">Практика ПМ04 · задача 25</p>
+  <h1>Объект user с методами</h1>
+  <p class="task"><b>Условие.</b> Создайте объект <code>user</code> с полями <code>name</code>, <code>age</code>. Добавьте метод <code>greet()</code> → возвращает <code>"Привет, &lt;name&gt;!"</code>. Добавьте метод <code>birthday()</code> → увеличивает <code>age</code> на 1.</p>
+
+  <section class="card">
+    <h2>Решение</h2>
+<pre><code>const user = {
+  name: 'Иван',
+  age: 20,
+  greet() {
+    return `Привет, ${this.name}!`;
+  },
+  birthday() {
+    this.age += 1;
+    return this.age;
+  }
+};
+
+console.log(user.greet());   // 'Привет, Иван!'
+console.log(user.birthday()); // 21</code></pre>
+  </section>
+
+  <section class="card">
+    <h2>Состояние</h2>
+    <div class="out" id="out"></div>
+    <button id="btn-greet">greet()</button>
+    <button id="btn-birthday">birthday()</button>
+  </section>
+
+  <p class="note"><code>this</code> внутри методов указывает на объект, из которого они вызваны — <code>user.greet()</code>, а не на функцию глобально. Стрелочные методы здесь не подошли бы: у них лексический <code>this</code> из окружающей области (в данном файле — <code>window</code>).</p>
+</main>
+
+<script>
+const user = {
+  name: 'Иван',
+  age: 20,
+  greet() {
+    return `Привет, ${this.name}!`;
+  },
+  birthday() {
+    this.age += 1;
+    return this.age;
+  }
+};
+
+function show() {
+  document.getElementById('out').textContent =
+    `name: ${user.name}\nage: ${user.age}\ngreet() → ${user.greet()}`;
+}
+
+document.getElementById('btn-greet').addEventListener('click', show);
+document.getElementById('btn-birthday').addEventListener('click', () => {
+  user.birthday();
+  show();
+});
+show();
+</script>
+</body>
+</html>

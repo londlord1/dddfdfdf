@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Задача 24 — content-box vs border-box</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6fa;color:#1a1d21;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.page{max-width:1100px;margin:0 auto;padding:22px 16px 40px}
+.eyebrow{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#64748b;margin:0 0 4px}
+h1{font-size:clamp(22px,3vw,30px);line-height:1.2;margin:0 0 10px}
+.task{background:#fff;border:1px solid #e2e8f0;border-left:4px solid #1f4fbf;border-radius:10px;padding:12px 16px;margin:0 0 16px;color:#334155}
+.demo{display:flex;gap:20px;flex-wrap:wrap;align-items:flex-start;margin:0 0 16px}
+.card{width:300px;padding:20px;border:2px solid #1f4fbf;border-radius:12px;background:#fff}
+.card-content-box{box-sizing:content-box}
+.card-border-box{box-sizing:border-box}
+.card h2{font-size:18px;margin:0 0 8px;color:#0f172a}
+.card p{margin:0;color:#5b6474;font-size:14px}
+.measure{font-family:ui-monospace,Consolas,monospace;font-size:13px;color:#1f4fbf;margin-top:10px;padding-top:10px;border-top:1px dashed #cbd5e1}
+.note{background:#eaf4ff;border:1px solid #bcd8ff;border-radius:10px;padding:10px 12px;font-size:14px;margin:0}
+.formula{background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:12px;font-family:ui-monospace,Consolas,monospace;font-size:13px;margin:0 0 16px;white-space:pre-wrap}
+</style>
+</head>
+<body>
+<main class="page">
+  <p class="eyebrow">Практика ПМ04 · задача 24</p>
+  <h1>content-box vs border-box</h1>
+  <p class="task"><b>Условие.</b> Создайте карточку шириной 300px с padding 20px и border 2px. Покажите расчёт итоговой ширины при <code>content-box</code> и <code>border-box</code>, и сделайте так, чтобы карточка реально занимала 300px.</p>
+
+  <div class="formula">content-box:  width = 300  +  padding(20×2)  +  border(2×2)  =  <b>344px</b>
+border-box:  width = 300  (содержимое = 300 − 40 − 4 = 256px)</div>
+
+  <div class="demo">
+    <div class="card card-content-box">
+      <h2>content-box</h2>
+      <p>300px ширина + padding 20px + border 2px = <b>344px</b></p>
+      <div class="measure" id="measure-1">?</div>
+    </div>
+    <div class="card card-border-box">
+      <h2>border-box</h2>
+      <p>300px уже включает padding 20px и border 2px = <b>300px</b></p>
+      <div class="measure" id="measure-2">?</div>
+    </div>
+  </div>
+
+  <p class="note"><code>border-box</code> — современный стандарт: <code>width: 300px</code> означает границу всей карточки. Всё глобально: <code>* { box-sizing: border-box }</code> — и 300px реально занимают 300px.</p>
+</main>
+
+<script>
+const box1 = document.querySelector('.card-content-box');
+const box2 = document.querySelector('.card-border-box');
+document.getElementById('measure-1').textContent = 'getBoundingClientRect().width = ' + Math.round(box1.getBoundingClientRect().width) + 'px';
+document.getElementById('measure-2').textContent = 'getBoundingClientRect().width = ' + Math.round(box2.getBoundingClientRect().width) + 'px';
+</script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Задача 23 — навбар</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6fa;color:#1a1d21;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.page{max-width:1100px;margin:0 auto;padding:22px 16px 40px}
+.eyebrow{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#64748b;margin:0 0 4px}
+h1{font-size:clamp(22px,3vw,30px);line-height:1.2;margin:0 0 10px}
+.task{background:#fff;border:1px solid #e2e8f0;border-left:4px solid #1f4fbf;border-radius:10px;padding:12px 16px;margin:0 0 16px;color:#334155}
+
+.navbar{display:flex;align-items:center;gap:24px;padding:16px 22px;background:#fff;border:1px solid #e2e8f0;border-radius:12px;margin:0 0 16px}
+.navbar .logo{flex:1 1 0;min-width:0;font-weight:800;font-size:20px;color:#0f172a;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.navbar nav{flex:0 1 auto;display:flex;gap:22px;justify-content:center}
+.navbar nav a{color:#334155;text-decoration:none;font-weight:500}
+.navbar nav a:hover{color:#1f4fbf}
+.navbar .cta{flex:1 1 0;display:flex;justify-content:flex-end;min-width:0}
+.navbar .cta a{padding:10px 20px;background:#1f4fbf;color:#fff;text-decoration:none;border-radius:8px;font-weight:600;white-space:nowrap}
+.navbar .cta a:hover{background:#17409b}
+
+@media (max-width: 760px) {
+  .navbar{flex-direction:column;align-items:stretch;gap:14px}
+  .navbar .logo,.navbar .cta{flex:unset;text-align:center}
+  .navbar nav{flex:unset;justify-content:center;flex-wrap:wrap;gap:14px}
+  .navbar .cta{justify-content:center}
+}
+
+.note{background:#eaf4ff;border:1px solid #bcd8ff;border-radius:10px;padding:10px 12px;font-size:14px;margin:0}
+</style>
+</head>
+<body>
+<main class="page">
+  <p class="eyebrow">Практика ПМ04 · задача 23</p>
+  <h1>Навбар</h1>
+  <p class="task"><b>Условие.</b> Сверстайте навбар (html+css): логотип слева, меню по центру, кнопка справа; на узких экранах элементы переносятся в колонку. Используйте <code>flex</code> и медиазапрос.</p>
+
+  <header class="navbar">
+    <a class="logo" href="#">Моя&nbsp;Школа</a>
+    <nav aria-label="Основная навигация">
+      <a href="#">Главная</a>
+      <a href="#">Курсы</a>
+      <a href="#">О школе</a>
+      <a href="#">Контакты</a>
+    </nav>
+    <div class="cta"><a href="#">Записаться</a></div>
+  </header>
+
+  <p class="note">Трёхзональная раскладка: <code>flex: 1 1 0</code> у логотипа и CTA, центральное меню — <code>flex: 0 1 auto</code>. Меню точно по центру благодаря равной ширине боковых зон. Медиазапрос <code>max-width: 760px</code> складывает всё в колонку.</p>
+</main>
+</body>
+</html>

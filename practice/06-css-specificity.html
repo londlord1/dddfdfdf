@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Задача 06 — четыре правила color, какое побеждает</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6fa;color:#1a1d21;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.page{max-width:980px;margin:0 auto;padding:22px 16px 40px}
+.eyebrow{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#64748b;margin:0 0 4px}
+h1{font-size:clamp(22px,3vw,30px);line-height:1.2;margin:0 0 10px}
+.task{background:#fff;border:1px solid #e2e8f0;border-left:4px solid #1f4fbf;border-radius:10px;padding:12px 16px;margin:0 0 16px;color:#334155}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:16px 18px;margin:0 0 16px}
+.card h2{font-size:17px;margin:0 0 10px;color:#0f172a}
+pre{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:12px 14px;overflow:auto;font-size:13.5px;line-height:1.55;margin:0}
+code{font-family:ui-monospace,Consolas,monospace}
+.note{background:#eaf4ff;border:1px solid #bcd8ff;border-radius:10px;padding:10px 12px;font-size:14px;margin:0 0 16px}
+
+/* === 4 ПРАВИЛА — именно они применяются к <p id="intro" class="lead"> === */
+p               { color: #64748b; }      /* 0-0-1 */
+.lead           { color: #1d4ed8; }      /* 0-1-0 */
+#intro          { color: #15803d; }      /* 1-0-0 */
+#intro.lead     { color: #b91c1c; }      /* 1-1-0 — побеждает */
+</style>
+</head>
+<body>
+<main class="page">
+  <p class="eyebrow">Практика ПМ04 · задача 06</p>
+  <h1>Четыре правила color — какое побеждает?</h1>
+  <p class="task"><b>Условие.</b> Дан фрагмент <code>&lt;p id="intro" class="lead"&gt;Текст&lt;/p&gt;</code>. Напишите четыре возможные варианта задания правила, задающего <code>color</code>, и объясните, какое победит.</p>
+
+  <section class="card">
+    <h2>Четыре варианта</h2>
+<pre><code>/* 1) элемент */      p { color: #64748b; }      /* 0-0-1 */
+/* 2) класс */        .lead { color: #1d4ed8; }   /* 0-1-0 */
+/* 3) ID */           #intro { color: #15803d; }  /* 1-0-0 */
+/* 4) ID + класс */   #intro.lead { color: #b91c1c; } /* 1-1-0 — побеждает */</code></pre>
+    <hr style="border:0;border-top:1px solid #e2e8f0;margin:12px 0">
+    <p><b>Живой пример</b> (все четыре правила применяются к одному элементу ниже):</p>
+    <p id="intro" class="lead">Этот текст — демонстрация: сам элемент <code>&lt;p id="intro" class="lead"&gt;</code></p>
+    <p id="winner" style="margin-top:10px"></p>
+  </section>
+
+  <p class="note">
+    <b>Итоговый цвет:</b> <span id="color-out"></span>. Выигрывает правило <code>#intro.lead</code> — специфичность <b>1-1-0</b> (один ID + один класс), выше всех остальных вариантов.<br><br>
+    Специфичность считается по трём позициям: ID / класс+атрибут+псевдокласс / элемент+псевдоэлемент. Порядок правил в файле важен только при равной специфичности. Победить все вышеназванные правила могут: inline-стиль (<code>style="color:..."</code>) и <code>!important</code>.
+  </p>
+</main>
+
+<script>
+const el = document.getElementById('intro');
+const color = getComputedStyle(el).color;
+document.getElementById('color-out').textContent = color;
+document.getElementById('winner').textContent = 'getComputedStyle(p) → ' + color + ' (красный #b91c1c, правило #intro.lead)';
+</script>
+</body>
+</html>

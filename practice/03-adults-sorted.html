@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Задача 03 — совершеннолетние по возрасту</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6fa;color:#1a1d21;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.page{max-width:980px;margin:0 auto;padding:22px 16px 40px}
+.eyebrow{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#64748b;margin:0 0 4px}
+h1{font-size:clamp(22px,3vw,30px);line-height:1.2;margin:0 0 10px}
+.task{background:#fff;border:1px solid #e2e8f0;border-left:4px solid #1f4fbf;border-radius:10px;padding:12px 16px;margin:0 0 16px;color:#334155}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:16px 18px;margin:0 0 16px}
+.card h2{font-size:17px;margin:0 0 10px;color:#0f172a}
+pre{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:12px 14px;overflow:auto;font-size:13.5px;line-height:1.55;margin:0}
+code{font-family:ui-monospace,Consolas,monospace}
+.out{background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px;font-family:ui-monospace,Consolas,monospace;font-size:13.5px;line-height:1.8;white-space:pre-wrap}
+.note{background:#eaf4ff;border:1px solid #bcd8ff;border-radius:10px;padding:10px 12px;font-size:14px}
+</style>
+</head>
+<body>
+<main class="page">
+  <p class="eyebrow">Практика ПМ04 · задача 03</p>
+  <h1>Совершеннолетние, отсортированные по возрасту</h1>
+  <p class="task"><b>Условие.</b> Дан массив объектов <code>{ name, age }</code>. Верните имена совершеннолетних (18+), отсортированные по возрасту по возрастанию.</p>
+
+  <section class="card">
+    <h2>Решение</h2>
+<pre><code>const people = [
+  { name: 'Анна', age: 17 },
+  { name: 'Борис', age: 25 },
+  { name: 'Вера', age: 18 },
+  { name: 'Глеб', age: 32 },
+  { name: 'Дина', age: 15 },
+  { name: 'Егор', age: 21 },
+];
+
+const result = people
+  .filter(p =&gt; p.age &gt;= 18)          // остались совершеннолетние
+  .sort((a, b) =&gt; a.age - b.age)     // по возрасту по возрастанию
+  .map(p =&gt; p.name);                 // только имена
+
+console.log(result); // ['Вера', 'Егор', 'Борис', 'Глеб']</code></pre>
+  </section>
+
+  <section class="card">
+    <h2>Результат</h2>
+    <div class="out" id="out"></div>
+  </section>
+
+  <p class="note"><code>filter</code> возвращает новый массив, поэтому <code>sort</code> сортирует копию и не меняет исходный <code>people</code>. Для чисел в <code>sort</code> обязателен компаратор <code>(a, b) =&gt; a.age - b.age</code>: без него сортировка идёт как строковая. Если нужна неизменяемая сортировка — <code>toSorted</code>.</p>
+</main>
+
+<script>
+const people = [
+  { name: 'Анна', age: 17 },
+  { name: 'Борис', age: 25 },
+  { name: 'Вера', age: 18 },
+  { name: 'Глеб', age: 32 },
+  { name: 'Дина', age: 15 },
+  { name: 'Егор', age: 21 },
+];
+
+const result = people
+  .filter(p => p.age >= 18)
+  .sort((a, b) => a.age - b.age)
+  .map(p => p.name);
+
+document.getElementById('out').textContent =
+  'Имена: ' + result.join(', ') + '\n' +
+  'Исходный массив не изменился: ' + people.map(p => p.name).join(', ');
+</script>
+</body>
+</html>

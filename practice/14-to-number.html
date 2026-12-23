@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Задача 14 — toNumber(value)</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6fa;color:#1a1d21;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.page{max-width:980px;margin:0 auto;padding:22px 16px 40px}
+.eyebrow{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#64748b;margin:0 0 4px}
+h1{font-size:clamp(22px,3vw,30px);line-height:1.2;margin:0 0 10px}
+.task{background:#fff;border:1px solid #e2e8f0;border-left:4px solid #1f4fbf;border-radius:10px;padding:12px 16px;margin:0 0 16px;color:#334155}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:16px 18px;margin:0 0 16px}
+.card h2{font-size:17px;margin:0 0 10px;color:#0f172a}
+pre{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:12px 14px;overflow:auto;font-size:13.5px;line-height:1.55;margin:0}
+code{font-family:ui-monospace,Consolas,monospace}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{border:1px solid #e2e8f0;padding:7px 9px;text-align:left;font-family:ui-monospace,Consolas,monospace}
+th{background:#f1f5fb;font-family:inherit}
+.note{background:#eaf4ff;border:1px solid #bcd8ff;border-radius:10px;padding:10px 12px;font-size:14px}
+</style>
+</head>
+<body>
+<main class="page">
+  <p class="eyebrow">Практика ПМ04 · задача 14</p>
+  <h1>toNumber(value)</h1>
+  <p class="task"><b>Условие.</b> Напишите свою функцию <code>toNumber(value)</code> (не использовать стандартную), которая приводит значение к числу через <code>Number()</code> и выводит результат и <code>Number.isNaN()</code>. Проверьте на <code>'42'</code>, <code>'42px'</code>, <code>''</code>, <code>true</code>, <code>null</code>.</p>
+
+  <section class="card">
+    <h2>Решение (свою функцию через Number())</h2>
+<pre><code>function toNumber(value) {
+  const n = Number(value);              // само приведение через Number()
+  console.log(value, '→', n, '| Number.isNaN:', Number.isNaN(n));
+  return { value: n, isNaN: Number.isNaN(n) };
+}
+
+['42', '42px', '', true, null].forEach(toNumber);</code></pre>
+  </section>
+
+  <section class="card">
+    <h2>Результат (Number())</h2>
+    <table>
+      <thead><tr><th>Вход</th><th>Number()</th><th>Number.isNaN()</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2>Своё ручное приведение (для сравнения)</h2>
+<pre><code>function toNumberManual(value) {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'boolean') return value ? 1 : 0;
+  if (value === null) return 0;
+  if (value === undefined) return NaN;
+  if (typeof value === 'string') {
+    const s = value.trim();
+    if (s === '') return 0;
+    return /^[+-]?(\d+\.?\d*|\.\d+)(e[+-]?\d+)?$/i.test(s) ? Number(s) : NaN;
+  }
+  return NaN;
+}</code></pre>
+    <table>
+      <thead><tr><th>Вход</th><th>Ручной</th></tr></thead>
+      <tbody id="rows-manual"></tbody>
+    </table>
+  </section>
+
+  <p class="note">«Свой» вариант — собственная функция, которая использует <code>Number()</code> как инструмент приведения (как явлено в условии); ручной вариант не полагается на <code>Number()</code> в общем случае. Поведение совпадает для всех пяти проверочных значений.</p>
+</main>
+
+<script>
+function toNumber(value) {
+  const n = Number(value);
+  return { value: n, isNaN: Number.isNaN(n) };
+}
+
+function toNumberManual(value) {
+  if (typeof value === 'number') return value;
+  if (typeof value === 'boolean') return value ? 1 : 0;
+  if (value === null) return 0;
+  if (value === undefined) return NaN;
+  if (typeof value === 'string') {
+    const s = value.trim();
+    if (s === '') return 0;
+    return /^[+-]?(\d+\.?\d*|\.\d+)(e[+-]?\d+)?$/i.test(s) ? Number(s) : NaN;
+  }
+  return NaN;
+}
+
+const values = ['42', '42px', '', true, null];
+
+const rows = document.getElementById('rows');
+const rowsManual = document.getElementById('rows-manual');
+
+values.forEach((v) => {
+  const r = toNumber(v);
+  const tr = document.createElement('tr');
+  [
+    String(v === '' ? "''" : v),
+    String(r.value),
+    r.isNaN ? 'true' : 'false'
+  ].forEach(t => {
+    const td = document.createElement('td');
+    td.textContent = t;
+    tr.append(td);
+  });
+  rows.append(tr);
+
+  const tr2 = document.createElement('tr');
+  [
+    String(v === '' ? "''" : v),
+    String(toNumberManual(v))
+  ].forEach(t => {
+    const td = document.createElement('td');
+    td.textContent = t;
+    tr2.append(td);
+  });
+  rowsManual.append(tr2);
+});
+</script>
+</body>
+</html>

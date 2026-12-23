@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Задача 22 — кнопка с плавным hover</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6fa;color:#1a1d21;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.page{max-width:980px;margin:0 auto;padding:22px 16px 40px}
+.eyebrow{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#64748b;margin:0 0 4px}
+h1{font-size:clamp(22px,3vw,30px);line-height:1.2;margin:0 0 10px}
+.task{background:#fff;border:1px solid #e2e8f0;border-left:4px solid #1f4fbf;border-radius:10px;padding:12px 16px;margin:0 0 16px;color:#334155}
+.demo{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:40px 20px;text-align:center;margin:0 0 16px}
+
+/* переходы — только transform, opacity и background-color (hover, цвет, масштаб) */
+.btn{display:inline-block;padding:14px 28px;font:600 16px/1.4 inherit;color:#fff;background:#1f4fbf;border:0;border-radius:12px;cursor:pointer;
+  transition:transform .25s ease, background-color .25s ease, box-shadow .25s ease;
+  will-change:transform;}
+.btn:hover,.btn:focus-visible{
+  transform:scale(1.07);
+  background:#2563eb;
+  box-shadow:0 10px 24px rgba(37,99,235,.35);
+  outline:none;
+}
+.btn:active{transform:scale(.99);box-shadow:0 4px 12px rgba(37,99,235,.3)}
+
+.note{background:#eaf4ff;border:1px solid #bcd8ff;border-radius:10px;padding:10px 12px;font-size:14px;margin:0}
+@media (prefers-reduced-motion: reduce){
+  .btn{transition:none;will-change:auto}
+}
+</style>
+</head>
+<body>
+<main class="page">
+  <p class="eyebrow">Практика ПМ04 · задача 22</p>
+  <h1>Кнопка с плавным hover</h1>
+  <p class="task"><b>Условие.</b> Сделайте кнопку, которая плавно увеличивается и меняет цвет при наведении. Используйте <code>transition</code> и эффективно анимируемые свойства.</p>
+
+  <div class="demo">
+    <button class="btn" type="button">Наведите на меня</button>
+  </div>
+
+  <p class="note"><code>transform</code> и <code>opacity</code> не вызывают перерасчёт layout — анимация идёт на GPU, без рывков. <code>background-color</code> анимируется через paint — небольшое пятно, поэтому допустимо. Размер через <code>width</code>/<code>height</code> анимировать <b>не</b> стоит: это дорогое layout-свойство. <code>will-change</code> подсказывает браузеру, что анимируемое — <code>transform</code>.</p>
+</main>
+</body>
+</html>

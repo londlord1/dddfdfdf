@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Задача 19 — каркас страницы блога</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6fa;color:#1a1d21;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.page{max-width:1100px;margin:0 auto;padding:18px}
+.eyebrow{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#64748b;margin:0 0 4px}
+h1{font-size:clamp(22px,3vw,30px);line-height:1.2;margin:0 0 10px}
+.task{background:#fff;border:1px solid #e2e8f0;border-left:4px solid #1f4fbf;border-radius:10px;padding:12px 16px;margin:0 0 16px;color:#334155}
+.blog{display:grid;grid-template-columns:1fr;gap:0;background:#fff;border:1px solid #e2e8f0;border-radius:14px;overflow:hidden;margin:0 0 16px}
+.blog header{background:#0f172a;color:#fff;padding:18px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.blog .logo{font-size:20px;font-weight:700;text-decoration:none;color:#fff;letter-spacing:.01em}
+.blog nav a{color:#cbd5e1;text-decoration:none;margin-left:18px;font-size:15px}
+.blog nav a:hover,.blog nav a[aria-current="page"]{color:#fff;text-decoration:underline}
+.blog .body{display:grid;grid-template-columns:1fr;gap:0}
+.blog article{padding:28px;border-bottom:1px solid #eceff3}
+.blog article h2{font-size:clamp(24px,3vw,34px);line-height:1.25;margin:0 0 8px}
+.blog article .meta{color:#64748b;font-size:14px;margin:0 0 16px;display:flex;gap:12px;flex-wrap:wrap}
+.blog article p{margin:0 0 14px}
+.blog aside{padding:28px;border-bottom:1px solid #eceff3;background:#f8fafc}
+.blog aside h3{font-size:15px;text-transform:uppercase;letter-spacing:.08em;color:#64748b;margin:0 0 12px}
+.blog aside ul{margin:0;padding:0;list-style:none}
+.blog aside li{padding:8px 0;border-top:1px solid #eceff3}
+.blog aside li a{color:#1f4fbf;text-decoration:none}
+.blog footer{background:#0f172a;color:#cbd5e1;padding:18px 24px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px}
+.note{background:#eaf4ff;border:1px solid #bcd8ff;border-radius:10px;padding:10px 12px;font-size:14px;margin:0}
+@media (min-width:860px){
+  .blog .body{grid-template-columns:minmax(0,1fr) 280px}
+  .blog article{border-bottom:0;border-right:1px solid #eceff3}
+  .blog aside{border-bottom:0}
+}
+</style>
+</head>
+<body>
+<main class="page">
+  <p class="eyebrow">Практика ПМ04 · задача 19</p>
+  <h1>Каркас страницы блога</h1>
+  <p class="task"><b>Условие.</b> Сверстайте каркас страницы блога (html+css+js): шапка с навигацией, основная область со статьёй (заголовок, дата, текст), боковая панель и подвал.</p>
+
+  <div class="blog">
+    <header>
+      <a class="logo" href="#">Блог&nbsp;Хроники</a>
+      <nav aria-label="Основная навигация">
+        <a href="#" aria-current="page">Главная</a>
+        <a href="#">Рубрики</a>
+        <a href="#">Обо мне</a>
+        <a href="#">Контакты</a>
+      </nav>
+    </header>
+
+    <div class="body">
+      <article>
+        <h2>Как я автоматизирую рутинные задачи</h2>
+        <p class="meta"><time datetime="2026-12-22">22 декабря 2026</time><span id="reading"></span></p>
+        <p>Ниже — краткая история того, как я перестал повторять одно и то же вручную и начал собирать свои собственные инструменты. Первый шаг — заметить, какие задачи повторяются каждую неделю.</p>
+        <p>Второй — описать задачу так, чтобы её можно было повторить без моего участия. Третий — проверить, что результат работает. Четвёртый — принять решение, что из этого стоит превратить в регулярный процесс.</p>
+        <p>Через пару недель рутина съела чуть больше часа в неделю, а остатка — уже нет.</p>
+      </article>
+
+      <aside aria-label="Боковая панель">
+        <h3>Рубрики</h3>
+        <ul>
+          <li><a href="#">Автоматизация</a></li>
+          <li><a href="#">Вёрстка</a></li>
+          <li><a href="#">Инструменты</a></li>
+          <li><a href="#">Карьера</a></li>
+        </ul>
+        <h3 style="margin-top:20px">О блоге</h3>
+        <p style="color:#64748b;font-size:14px;margin:0">Малый технический блог о вёрстке, инструментах и автоматизации. Обновляется по мере готовности.</p>
+      </aside>
+    </div>
+
+    <footer>
+      <span>© 2026 Блог Хроники</span>
+      <span>Москва</span>
+    </footer>
+  </div>
+
+  <p class="note">Структура: <code>header</code> + <code>main</code> (<code>article</code> + <code>aside</code>) + <code>footer</code>. Сетка перестраивается на планшетах/мобильных: боковая панель уходит вниз. JavaScript считает время чтения статьи (слова / 200 в минуту).</p>
+</main>
+
+<script>
+const article = document.querySelector('article');
+const words = article.textContent.trim().split(/\s+/).length;
+const minutes = Math.max(1, Math.round(words / 200));
+document.getElementById('reading').textContent = '· ' + minutes + ' мин чтения';
+</script>
+</body>
+</html>

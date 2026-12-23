@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Задача 28 — grade(score)</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6fa;color:#1a1d21;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.page{max-width:980px;margin:0 auto;padding:22px 16px 40px}
+.eyebrow{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#64748b;margin:0 0 4px}
+h1{font-size:clamp(22px,3vw,30px);line-height:1.2;margin:0 0 10px}
+.task{background:#fff;border:1px solid #e2e8f0;border-left:4px solid #1f4fbf;border-radius:10px;padding:12px 16px;margin:0 0 16px;color:#334155}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:16px 18px;margin:0 0 16px}
+.card h2{font-size:17px;margin:0 0 10px;color:#0f172a}
+pre{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:12px 14px;overflow:auto;font-size:13.5px;line-height:1.55;margin:0}
+code{font-family:ui-monospace,Consolas,monospace}
+.out{background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px;font-family:ui-monospace,Consolas,monospace;font-size:13.5px;line-height:1.8;white-space:pre-wrap}
+.note{background:#eaf4ff;border:1px solid #bcd8ff;border-radius:10px;padding:10px 12px;font-size:14px}
+</style>
+</head>
+<body>
+<main class="page">
+  <p class="eyebrow">Практика ПМ04 · задача 28</p>
+  <h1>grade(score)</h1>
+  <p class="task"><b>Условие.</b> Функция <code>grade(score)</code> возвращает: <code>"A"</code> при <code>score ≥ 90</code>; <code>"B"</code> при <code>75–89</code>; <code>"C"</code> при <code>60–74</code>; <code>"F"</code> иначе.</p>
+
+  <section class="card">
+    <h2>Решение</h2>
+<pre><code>function grade(score) {
+  if (score &gt;= 90) return 'A';
+  if (score &gt;= 75) return 'B';
+  if (score &gt;= 60) return 'C';
+  return 'F';
+}
+
+console.log(grade(95)); // 'A'
+console.log(grade(80)); // 'B'
+console.log(grade(65)); // 'C'
+console.log(grade(45)); // 'F'</code></pre>
+  </section>
+
+  <section class="card">
+    <h2>Результат</h2>
+    <div class="out" id="out"></div>
+  </section>
+
+  <p class="note">Ранние <code>return</code> убирают вложенность: каждая следующая проверка выполняется, только если предыдущие не сработали. Границы: <code>90</code> → A, <code>89</code> → B, <code>75</code> → B, <code>74</code> → C, <code>60</code> → C, <code>59</code> → F. Для нечислового ввода вернётся <code>'F'</code> — при необходимости добавьте проверку <code>typeof score</code>.</p>
+</main>
+
+<script>
+function grade(score) {
+  if (score >= 90) return 'A';
+  if (score >= 75) return 'B';
+  if (score >= 60) return 'C';
+  return 'F';
+}
+
+const samples = [100, 90, 89, 75, 74, 60, 59, 0];
+document.getElementById('out').textContent =
+  samples.map(s => `grade(${s}) → ${grade(s)}`).join('\n');
+</script>
+</body>
+</html>

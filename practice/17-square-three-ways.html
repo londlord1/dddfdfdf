@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Задача 17 — квадрат числа тремя способами</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6fa;color:#1a1d21;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.page{max-width:980px;margin:0 auto;padding:22px 16px 40px}
+.eyebrow{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#64748b;margin:0 0 4px}
+h1{font-size:clamp(22px,3vw,30px);line-height:1.2;margin:0 0 10px}
+.task{background:#fff;border:1px solid #e2e8f0;border-left:4px solid #1f4fbf;border-radius:10px;padding:12px 16px;margin:0 0 16px;color:#334155}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:16px 18px;margin:0 0 16px}
+.card h2{font-size:17px;margin:0 0 10px;color:#0f172a}
+pre{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:12px 14px;overflow:auto;font-size:13.5px;line-height:1.55;margin:0}
+code{font-family:ui-monospace,Consolas,monospace}
+.out{background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px;font-family:ui-monospace,Consolas,monospace;font-size:13.5px;line-height:1.8;white-space:pre-wrap}
+.note{background:#eaf4ff;border:1px solid #bcd8ff;border-radius:10px;padding:10px 12px;font-size:14px}
+</style>
+</head>
+<body>
+<main class="page">
+  <p class="eyebrow">Практика ПМ04 · задача 17</p>
+  <h1>square(x) тремя способами</h1>
+  <p class="task"><b>Условие.</b> Реализуйте одну и ту же функцию <code>square(x)</code>, возвращающую квадрат числа, тремя способами: Function Declaration, Function Expression, стрелочная функция.</p>
+
+  <section class="card">
+    <h2>Решение</h2>
+<pre><code>// 1. Function Declaration — поднимается в начало (hoisting)
+function square1(x) {
+  return x * x;
+}
+
+// 2. Function Expression — не поднимается, в TDZ
+const square2 = function (x) {
+  return x * x;
+};
+
+// 3. Стрелочная функция — лексический this, тоже не поднимается
+const square3 = (x) =&gt; x * x;
+
+console.log(square1(7), square2(7), square3(7)); // 49, 49, 49</code></pre>
+  </section>
+
+  <section class="card">
+    <h2>Результат</h2>
+    <div class="out" id="out"></div>
+  </section>
+
+  <p class="note">Function Declaration можно вызвать <b>до</b> объявления (поднимается целиком). Function Expression и стрелочная — нет (ошибка <code>ReferenceError</code> в TDZ). Стрелочная не имеет своего <code>this</code>/<code>arguments</code>/<code>prototype</code>, её нельзя вызвать с <code>new</code> — про данные они эквивалентны.</p>
+</main>
+
+<script>
+function square1(x) {
+  return x * x;
+}
+const square2 = function (x) {
+  return x * x;
+};
+const square3 = (x) => x * x;
+
+document.getElementById('out').textContent =
+  'square1 (Declaration):      7 → ' + square1(7) + '\n' +
+  'square2 (Expression):  7 → ' + square2(7) + '\n' +
+  'square3 (Arrow):      7 → ' + square3(7);
+</script>
+</body>
+</html>

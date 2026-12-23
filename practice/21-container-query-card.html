@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Задача 21 — карточка с контейнерным запросом</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6fa;color:#1a1d21;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.page{max-width:1100px;margin:0 auto;padding:22px 16px 40px}
+.eyebrow{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#64748b;margin:0 0 4px}
+h1{font-size:clamp(22px,3vw,30px);line-height:1.2;margin:0 0 10px}
+.task{background:#fff;border:1px solid #e2e8f0;border-left:4px solid #1f4fbf;border-radius:10px;padding:12px 16px;margin:0 0 16px;color:#334155}
+
+/* контейнер — элемент, по ширине которого реагирует карточка */
+.container{container-type:inline-size;width:100%;max-width:720px;resize:horizontal;overflow:auto;min-width:320px;background:var(--surface);border:1px dashed #cbd5e1;border-radius:12px;padding:16px}
+
+:root{--surface:#f8fafc;--card:#ffffff;--accent:#1f4fbf}
+
+.card{display:grid;grid-template-columns:1fr;gap:14px;background:var(--card);border:1px solid #e2e8f0;border-radius:12px;padding:18px;overflow:hidden}
+.card .thumb{aspect-ratio:16/9;background:linear-gradient(135deg,#1f4fbf,#3b82f6);border-radius:10px}
+.card h2{font-size:20px;margin:0 0 6px}
+.card p{margin:0 0 12px;color:#5b6474}
+.card .btn{display:inline-block;padding:9px 16px;background:var(--accent);color:#fff;border-radius:8px;text-decoration:none;font-weight:600;align-self:start}
+
+/* при ширине контейнера ≥ 480px — горизонтальная раскладка */
+@container (min-width: 480px) {
+  .card{grid-template-columns:160px 1fr;align-items:center;gap:20px}
+  .card .thumb{aspect-ratio:auto;height:100%;min-height:140px}
+}
+
+.note{background:#eaf4ff;border:1px solid #bcd8ff;border-radius:10px;padding:10px 12px;font-size:14px;margin:0}
+small{color:#64748b}
+</style>
+</head>
+<body>
+<main class="page">
+  <p class="eyebrow">Практика ПМ04 · задача 21</p>
+  <h1>Карточка: вертикаль → горизонталь</h1>
+  <p class="task"><b>Условие.</b> Сделайте карточку, которая меняет раскладку с вертикальной на горизонтальную в зависимости от ширины <b>контейнера</b>, а не окна.</p>
+
+  <div class="container">
+    <article class="card">
+      <div class="thumb" aria-hidden="true"></div>
+      <div>
+        <h2>Контейнерные запросы</h2>
+        <p>Карточка переключает раскладку при достижении ширины контейнера 480px — без участия окна браузера.</p>
+        <a class="btn" href="#">Подробнее</a>
+      </div>
+    </article>
+  </div>
+  <p style="color:#64748b;font-size:13px;margin:8px 0 16px"><small>Тяни правый нижний угол контейнера — карточка перестроится.</small></p>
+
+  <p class="note">Контейнерные запросы (<code>@container</code>) реагируют на размер родителя, а не на ширину окна. Это позволяет одному и тому же компоненту жить на разных экранах и во вложенных колонках. Поддержка — все современные браузеры.</p>
+</main>
+</body>
+</html>

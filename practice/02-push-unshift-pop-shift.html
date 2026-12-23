@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Задача 02 — push / unshift / pop / shift</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6fa;color:#1a1d21;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.page{max-width:980px;margin:0 auto;padding:22px 16px 40px}
+.eyebrow{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#64748b;margin:0 0 4px}
+h1{font-size:clamp(22px,3vw,30px);line-height:1.2;margin:0 0 10px}
+.task{background:#fff;border:1px solid #e2e8f0;border-left:4px solid #1f4fbf;border-radius:10px;padding:12px 16px;margin:0 0 16px;color:#334155}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:16px 18px;margin:0 0 16px}
+.card h2{font-size:17px;margin:0 0 10px;color:#0f172a}
+pre{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:12px 14px;overflow:auto;font-size:13.5px;line-height:1.55;margin:0}
+code{font-family:ui-monospace,Consolas,monospace}
+.step{background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px;margin:0 0 10px;font-family:ui-monospace,Consolas,monospace;font-size:13.5px}
+.final{background:#eaf6ec;border:1px solid #b6e2c2;border-radius:10px;padding:10px 12px;font-family:ui-monospace,Consolas,monospace;font-size:14px}
+.note{background:#eaf4ff;border:1px solid #bcd8ff;border-radius:10px;padding:10px 12px;font-size:14px}
+</style>
+</head>
+<body>
+<main class="page">
+  <p class="eyebrow">Практика ПМ04 · задача 02</p>
+  <h1>push / unshift / pop / shift</h1>
+  <p class="task"><b>Условие.</b> Дан массив <code>let arr = [1, 2, 3]</code>. По порядку: добавьте 4 в конец (<code>push</code>) → добавьте 0 в начало (<code>unshift</code>) → удалите последний элемент (<code>pop</code>) → удалите первый элемент (<code>shift</code>) → выведите итоговый массив.</p>
+
+  <section class="card">
+    <h2>Решение</h2>
+<pre><code>let arr = [1, 2, 3];
+
+arr.push(4);     // [1, 2, 3, 4]
+arr.unshift(0);  // [0, 1, 2, 3, 4]
+arr.pop();       // [0, 1, 2, 3]
+arr.shift();     // [1, 2, 3]
+
+console.log(arr);</code></pre>
+  </section>
+
+  <section class="card">
+    <h2>Результат пошагово</h2>
+    <div id="out"></div>
+    <div class="final">Итог: <span id="final"></span></div>
+  </section>
+
+  <p class="note">Все четыре метода <b>мутируют исходный массив</b>: push/unshift добавляют, pop/shift удаляют; у push и pop элементы удаляются с конца, у unshift и shift — с начала. Итоговый массив совпадает с исходным. В исходном документе задание повторяется — это тот же файл.</p>
+</main>
+
+<script>
+let arr = [1, 2, 3];
+const log = (label) => {
+  const div = document.createElement('div');
+  div.className = 'step';
+  div.textContent = label + ' → [' + arr.join(', ') + ']';
+  document.getElementById('out').append(div);
+};
+
+arr.push(4);
+log('push(4)');
+arr.unshift(0);
+log('unshift(0)');
+arr.pop();
+log('pop()');
+arr.shift();
+log('shift()');
+
+document.getElementById('final').textContent = '[' + arr.join(', ') + ']';
+</script>
+</body>
+</html>

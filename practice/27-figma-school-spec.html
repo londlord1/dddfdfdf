@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Задача 27 — спека макета «Школа» для Figma</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6fa;color:#1a1d21;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.page{max-width:1000px;margin:0 auto;padding:22px 16px 40px}
+.eyebrow{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#64748b;margin:0 0 4px}
+h1{font-size:clamp(22px,3vw,30px);line-height:1.2;margin:0 0 10px}
+.task{background:#fff;border:1px solid #e2e8f0;border-left:4px solid #1f4fbf;border-radius:10px;padding:12px 16px;margin:0 0 16px;color:#334155}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:18px 20px;margin:0 0 16px}
+.card h2{font-size:18px;margin:0 0 10px;color:#0f172a}
+.card h3{font-size:15px;margin:16px 0 6px;color:#334155}
+ul,ol{margin:0 0 10px;padding-left:22px}
+li{margin:3px 0}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:0 0 10px}
+th,td{border:1px solid #e2e8f0;padding:7px 9px;text-align:left;vertical-align:top}
+th{background:#f1f5fb}
+code{font:13.5px ui-monospace,Consolas,monospace;background:#eef2f8;border:1px solid #dbe3ef;border-radius:6px;padding:1px 5px}
+.swatches{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 10px}
+.sw{width:130px;border:1px solid #e2e8f0;border-radius:10px;overflow:hidden;font-size:12px}
+.sw i{display:block;height:44px}
+.sw span{display:block;padding:6px 8px;font-family:ui-monospace,Consolas,monospace}
+.note{background:#eaf4ff;border:1px solid #bcd8ff;border-radius:10px;padding:10px 12px;font-size:14px}
+.check li{list-style:none;position:relative;padding-left:4px}
+.check li::before{content:"☐ ";color:#64748b}
+</style>
+</head>
+<body>
+<main class="page">
+  <p class="eyebrow">Практика ПМ04 · задача 27</p>
+  <h1>Спека оригинал-макета сайта «Школа» (для Figma)</h1>
+  <p class="task"><b>Условие.</b> Создание оригинал-макета сайта по направлению «Школа» в Figma. Ниже — готовая спецификация: структура, сетка, токены, компоненты и чек-лист сборки макета в Figma.</p>
+
+  <section class="card">
+    <h2>1. Проект</h2>
+    <ul>
+      <li><b>Тип:</b> сайт частной школы / образовательного центра (направление «Школа»).</li>
+      <li><b>Цель:</b> показать программу и преподавателей, собрать заявки на пробное занятие.</li>
+      <li><b>Аудитория:</b> родители школьников 8–17 лет; подростки, выбирающие курсы и подготовку.</li>
+      <li><b>Страницы:</b> Главная, О школе, Направления (курсы), Преподаватели, Расписание, Новости, Контакты.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>2. Структура главной страницы</h2>
+    <ol>
+      <li><b>Header</b> — логотип, меню (О школе, Направления, Преподаватели, Расписание, Контакты), кнопка «Записаться».</li>
+      <li><b>Hero</b> — заголовок H1 «Школа, в которой хочется учиться», подзаголовок, 2 кнопки (Записаться, Программы), фото/иллюстрация.</li>
+      <li><b>Преимущества</b> — 3–4 карточки с иконками.</li>
+      <li><b>Направления</b> — сетка карточек курсов (4–6 шт.): название, возраст, длительность, цена, кнопка.</li>
+      <li><b>Преподаватели</b> — 3–4 карточки с фото, именем и специализацией.</li>
+      <li><b>Отзывы</b> — 2–3 цитаты.</li>
+      <li><b>CTA-блок</b> — форма заявки: имя, телефон, выбор направления, согласие, кнопка «Отправить».</li>
+      <li><b>Footer</b> — контакты, адрес, карта/ссылки, соцсети, копирайт.</li>
+    </ol>
+  </section>
+
+  <section class="card">
+    <h2>3. Сетка и брейкпоинты</h2>
+    <table>
+      <thead><tr><th>Экран</th><th>Ширина фрейма</th><th>Колонки</th><th>Отступы (margin)</th><th>Gutter</th></tr></thead>
+      <tbody>
+        <tr><td>Desktop</td><td>1440 px</td><td>12</td><td>80 px</td><td>24 px</td></tr>
+        <tr><td>Tablet</td><td>768 px</td><td>8</td><td>32 px</td><td>16 px</td></tr>
+        <tr><td>Mobile</td><td>375 px</td><td>4</td><td>16 px</td><td>12 px</td></tr>
+      </tbody>
+    </table>
+    <p>В Figma: <code>Layout grids</code> → колонки, тип Stretch; отступы и <code>gutter</code> — по таблице. Отступы секций: 96 / 64 / 40 px (desktop/tablet/mobile).</p>
+  </section>
+
+  <section class="card">
+    <h2>4. Цвета (Color Styles)</h2>
+    <div class="swatches">
+      <div class="sw"><i style="background:#1f4fbf"></i><span>Primary #1F4FBF</span></div>
+      <div class="sw"><i style="background:#f59e0b"></i><span>Accent #F59E0B</span></div>
+      <div class="sw"><i style="background:#0f172a"></i><span>Ink #0F172A</span></div>
+      <div class="sw"><i style="background:#475569"></i><span>Muted #475569</span></div>
+      <div class="sw"><i style="background:#f8fafc"></i><span>Bg #F8FAFC</span></div>
+      <div class="sw"><i style="background:#ffffff;border-bottom:1px solid #e2e8f0"></i><span>Surface #FFFFFF</span></div>
+      <div class="sw"><i style="background:#16a34a"></i><span>Success #16A34A</span></div>
+      <div class="sw"><i style="background:#dc2626"></i><span>Error #DC2626</span></div>
+    </div>
+    <p>Правило 60-30-10: фон/нейтральные — 60%, белый — 30%, акцент — 10%. Проверить контраст текста ≥ 4.5:1.</p>
+  </section>
+
+  <section class="card">
+    <h2>5. Типографика (Text Styles)</h2>
+    <p><b>Шрифт:</b> Inter (или Manrope) — заголовки и текст; системный fallback <code>system-ui</code>.</p>
+    <table>
+      <thead><tr><th>Стиль</th><th>Размер / межстрочный</th><th>Вес</th><th>Где</th></tr></thead>
+      <tbody>
+        <tr><td>Display / H1</td><td>56 / 64</td><td>700</td><td>Hero</td></tr>
+        <tr><td>H2</td><td>36 / 44</td><td>700</td><td>Заголовки секций</td></tr>
+        <tr><td>H3</td><td>24 / 32</td><td>600</td><td>Карточки</td></tr>
+        <tr><td>Body</td><td>16 / 26</td><td>400</td><td>Основной текст</td></tr>
+        <tr><td>Caption</td><td>13 / 18</td><td>500</td><td>Подписи, мета</td></tr>
+        <tr><td>Button</td><td>16 / 20</td><td>600</td><td>Кнопки</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2>6. Компоненты (Components + Variants)</h2>
+    <ul>
+      <li><b>Button</b> — варианты: размер (S/M/L) × состояние (Default/Hover/Active/Focus/Disabled) × тип (Primary/Secondary).</li>
+      <li><b>Nav link</b> — Default / Hover / Active.</li>
+      <li><b>Input</b> — Default / Focus / Error / Disabled, с label и подсказкой.</li>
+      <li><b>Course card</b> — изображение, название, метаданные (возраст, длительность), цена, кнопка.</li>
+      <li><b>Teacher card</b> — фото, имя, специализация.</li>
+      <li><b>Header / Footer</b> — варианты для desktop и mobile (бургер).</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>7. Чек-лист сборки в Figma</h2>
+    <ul class="check">
+      <li>Создать файл «Школа — UI», страницы: «Главная», «Компоненты», «Гайд».</li>
+      <li>Фреймы: Desktop 1440, Tablet 768, Mobile 375; включить Layout grids по таблице.</li>
+      <li>Создать Color Styles и Text Styles, назвать по токенам.</li>
+      <li>Собрать компоненты, вынести на страницу «Компоненты», добавить варианты (Variants) для состояний.</li>
+      <li>Сверстать главную: Header → Hero → Преимущества → Направления → Преподаватели → Отзывы → CTA → Footer.</li>
+      <li>Сделать мобильную версию: меню-бургер, карточки в колонку, кнопки во всю ширину.</li>
+      <li>Проверить контраст (плагин Contrast / Stark), размеры тач-целей ≥ 44px.</li>
+      <li>Собрать прототип: клики по меню, кнопки, модальное окно заявки.</li>
+      <li>Экспортировать: иконки в SVG, изображения в WebP; выгрузка ассетов.</li>
+    </ul>
+  </section>
+
+  <p class="note"><b>Критерии готовности макета:</b> все страницы в трёх размерах; компоненты переиспользуются (нет «разовых» кнопок); токены в стилях; есть прототип переходов; контраст и тач-цели проверены.</p>
+</main>
+</body>
+</html>
